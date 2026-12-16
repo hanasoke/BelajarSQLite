@@ -31,12 +31,18 @@ Partial Class FormBarang
         txtSatuan = New TextBox()
         lblStok = New Label()
         txtStok = New TextBox()
-        Label1 = New Label()
-        lblHargaBeli = New TextBox()
+        lblHargaJual = New Label()
+        txtHargaBeli = New TextBox()
         lblSatuan = New Label()
         lblCari = New Label()
         txtCari = New TextBox()
         dgvBarang = New DataGridView()
+        btnSimpan = New Button()
+        btnEdit = New Button()
+        btnHapus = New Button()
+        btnReset = New Button()
+        txtHargaJual = New TextBox()
+        lblHargaBeli = New Label()
         CType(dgvBarang, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
@@ -120,23 +126,23 @@ Partial Class FormBarang
         txtStok.Size = New Size(219, 34)
         txtStok.TabIndex = 9
         ' 
-        ' Label1
+        ' lblHargaJual
         ' 
-        Label1.AutoSize = True
-        Label1.Font = New Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label1.Location = New Point(35, 320)
-        Label1.Name = "Label1"
-        Label1.Size = New Size(105, 22)
-        Label1.TabIndex = 10
-        Label1.Text = "Harga Beli"
+        lblHargaJual.AutoSize = True
+        lblHargaJual.Font = New Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblHargaJual.Location = New Point(31, 368)
+        lblHargaJual.Name = "lblHargaJual"
+        lblHargaJual.Size = New Size(109, 22)
+        lblHargaJual.TabIndex = 20
+        lblHargaJual.Text = "Harga Jual"
         ' 
-        ' lblHargaBeli
+        ' txtHargaBeli
         ' 
-        lblHargaBeli.Location = New Point(179, 314)
-        lblHargaBeli.Multiline = True
-        lblHargaBeli.Name = "lblHargaBeli"
-        lblHargaBeli.Size = New Size(219, 34)
-        lblHargaBeli.TabIndex = 11
+        txtHargaBeli.Location = New Point(179, 314)
+        txtHargaBeli.Multiline = True
+        txtHargaBeli.Name = "txtHargaBeli"
+        txtHargaBeli.Size = New Size(219, 34)
+        txtHargaBeli.TabIndex = 11
         ' 
         ' lblSatuan
         ' 
@@ -152,7 +158,7 @@ Partial Class FormBarang
         ' 
         lblCari.AutoSize = True
         lblCari.Font = New Font("Arial Narrow", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        lblCari.Location = New Point(476, 44)
+        lblCari.Location = New Point(429, 43)
         lblCari.Name = "lblCari"
         lblCari.Size = New Size(99, 23)
         lblCari.TabIndex = 13
@@ -160,31 +166,99 @@ Partial Class FormBarang
         ' 
         ' txtCari
         ' 
-        txtCari.Location = New Point(581, 39)
+        txtCari.Location = New Point(534, 39)
         txtCari.Multiline = True
         txtCari.Name = "txtCari"
-        txtCari.Size = New Size(176, 34)
+        txtCari.Size = New Size(276, 34)
         txtCari.TabIndex = 14
         ' 
         ' dgvBarang
         ' 
         dgvBarang.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        dgvBarang.Location = New Point(476, 88)
+        dgvBarang.Location = New Point(429, 88)
         dgvBarang.Name = "dgvBarang"
-        dgvBarang.Size = New Size(281, 260)
+        dgvBarang.Size = New Size(381, 396)
         dgvBarang.TabIndex = 15
+        ' 
+        ' btnSimpan
+        ' 
+        btnSimpan.Font = New Font("Segoe UI Semibold", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnSimpan.ForeColor = Color.DarkGreen
+        btnSimpan.Location = New Point(183, 404)
+        btnSimpan.Name = "btnSimpan"
+        btnSimpan.Size = New Size(105, 48)
+        btnSimpan.TabIndex = 16
+        btnSimpan.Text = "Simpan"
+        btnSimpan.UseVisualStyleBackColor = True
+        ' 
+        ' btnEdit
+        ' 
+        btnEdit.Font = New Font("Segoe UI Semibold", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnEdit.ForeColor = Color.Blue
+        btnEdit.Location = New Point(294, 404)
+        btnEdit.Name = "btnEdit"
+        btnEdit.Size = New Size(105, 48)
+        btnEdit.TabIndex = 17
+        btnEdit.Text = "Edit"
+        btnEdit.UseVisualStyleBackColor = True
+        ' 
+        ' btnHapus
+        ' 
+        btnHapus.Font = New Font("Segoe UI Semibold", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnHapus.ForeColor = Color.Red
+        btnHapus.Location = New Point(183, 458)
+        btnHapus.Name = "btnHapus"
+        btnHapus.Size = New Size(105, 48)
+        btnHapus.TabIndex = 18
+        btnHapus.Text = "Hapus"
+        btnHapus.UseVisualStyleBackColor = True
+        ' 
+        ' btnReset
+        ' 
+        btnReset.Font = New Font("Segoe UI Semibold", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnReset.ForeColor = Color.Coral
+        btnReset.Location = New Point(294, 458)
+        btnReset.Name = "btnReset"
+        btnReset.Size = New Size(105, 48)
+        btnReset.TabIndex = 19
+        btnReset.Text = "Reset"
+        btnReset.UseVisualStyleBackColor = True
+        ' 
+        ' txtHargaJual
+        ' 
+        txtHargaJual.Location = New Point(179, 364)
+        txtHargaJual.Multiline = True
+        txtHargaJual.Name = "txtHargaJual"
+        txtHargaJual.Size = New Size(219, 34)
+        txtHargaJual.TabIndex = 21
+        ' 
+        ' lblHargaBeli
+        ' 
+        lblHargaBeli.AutoSize = True
+        lblHargaBeli.Font = New Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblHargaBeli.Location = New Point(34, 321)
+        lblHargaBeli.Name = "lblHargaBeli"
+        lblHargaBeli.Size = New Size(105, 22)
+        lblHargaBeli.TabIndex = 22
+        lblHargaBeli.Text = "Harga Beli"
         ' 
         ' FormBarang
         ' 
         AutoScaleDimensions = New SizeF(7.0F, 15.0F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(822, 450)
+        ClientSize = New Size(822, 518)
+        Controls.Add(lblHargaBeli)
+        Controls.Add(txtHargaJual)
+        Controls.Add(btnReset)
+        Controls.Add(btnHapus)
+        Controls.Add(btnEdit)
+        Controls.Add(btnSimpan)
         Controls.Add(dgvBarang)
         Controls.Add(txtCari)
         Controls.Add(lblCari)
         Controls.Add(lblSatuan)
-        Controls.Add(lblHargaBeli)
-        Controls.Add(Label1)
+        Controls.Add(txtHargaBeli)
+        Controls.Add(lblHargaJual)
         Controls.Add(txtStok)
         Controls.Add(lblStok)
         Controls.Add(txtSatuan)
@@ -211,9 +285,16 @@ Partial Class FormBarang
     Friend WithEvents lblStok As Label
     Friend WithEvents txtStok As TextBox
     Friend WithEvents Label1 As Label
-    Friend WithEvents lblHargaBeli As TextBox
+    Friend WithEvents txtHargaBeli As TextBox
     Friend WithEvents lblSatuan As Label
     Friend WithEvents lblCari As Label
     Friend WithEvents txtCari As TextBox
     Friend WithEvents dgvBarang As DataGridView
+    Friend WithEvents btnSimpan As Button
+    Friend WithEvents btnEdit As Button
+    Friend WithEvents btnHapus As Button
+    Friend WithEvents btnReset As Button
+    Friend WithEvents lblHargaJual As Label
+    Friend WithEvents txtHargaJual As TextBox
+    Friend WithEvents lblHargaBeli As Label
 End Class
