@@ -177,7 +177,7 @@ Partial Class FormBarang
         dgvBarang.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
         dgvBarang.Location = New Point(429, 88)
         dgvBarang.Name = "dgvBarang"
-        dgvBarang.Size = New Size(381, 396)
+        dgvBarang.Size = New Size(1029, 396)
         dgvBarang.TabIndex = 15
         ' 
         ' btnSimpan
@@ -246,7 +246,7 @@ Partial Class FormBarang
         ' 
         AutoScaleDimensions = New SizeF(7.0F, 15.0F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(822, 518)
+        ClientSize = New Size(1470, 518)
         Controls.Add(lblHargaBeli)
         Controls.Add(txtHargaJual)
         Controls.Add(btnReset)

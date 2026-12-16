@@ -65,6 +65,10 @@ Public Class FormBarang
 
     End Sub
 
+    ' ==================================
+    ' 4. EDIT BARANG
+    ' ==================================
+
     Private Sub btnEdit_Click(
         sender As Object,
         e As EventArgs
@@ -221,6 +225,7 @@ Public Class FormBarang
             MessageBox.Show("Barang berhasil disimpan!")
 
             TampilBarang()
+            ResetForm()
 
         Catch ex As SqliteException When ex.SqliteErrorCode = 19
 
@@ -256,6 +261,10 @@ Public Class FormBarang
 
 
     End Sub
+
+    ' ==================================
+    ' 5. HAPUS BARANG
+    ' ==================================
 
     Private Sub btnHapus_Click(
         sender As Object,
@@ -300,6 +309,8 @@ Public Class FormBarang
             MessageBox.Show("Barang berhasil dihapus!")
 
             TampilBarang()
+            ResetForm()
+
         Catch ex As SqliteException When ex.SqliteErrorCode = 19
 
             MessageBox.Show(
@@ -311,6 +322,38 @@ Public Class FormBarang
             MessageBox.Show("Gagal menghapus: " & ex.Message)
 
         End Try
+
+    End Sub
+
+    ' ==================================
+    ' 6. RESET FORM
+    ' ==================================
+
+    Private Sub ResetForm()
+
+        selectedId = 0
+
+        txtKode.Clear()
+        txtNama.Clear()
+        txtKategori.Clear()
+        txtSatuan.Clear()
+        txtStok.Clear()
+        txtHargaBeli.Clear()
+        txtHargaJual.Clear()
+
+        txtCari.Focus()
+    End Sub
+
+    Private Sub btnReset_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnReset.Click
+
+        ResetForm()
+
+    End Sub
+
+    Private Sub txtCari_TextChanged(sender As Object, e As EventArgs) Handles txtCari.TextChanged
 
     End Sub
 End Class
