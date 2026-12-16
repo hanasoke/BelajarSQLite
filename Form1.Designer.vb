@@ -1,0 +1,79 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+Partial Class Form1
+    Inherits System.Windows.Forms.Form
+
+    'Form overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()>
+    Protected Overrides Sub Dispose(disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()>
+    Private Sub InitializeComponent()
+        Cek_Koneksi = New Button()
+        Process1 = New Process()
+        btnBarang = New Button()
+        SuspendLayout()
+        ' 
+        ' Cek_Koneksi
+        ' 
+        Cek_Koneksi.Font = New Font("Segoe UI Semibold", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Cek_Koneksi.Location = New Point(50, 64)
+        Cek_Koneksi.Name = "Cek_Koneksi"
+        Cek_Koneksi.Size = New Size(167, 58)
+        Cek_Koneksi.TabIndex = 0
+        Cek_Koneksi.Text = "Cek Koneksi"
+        Cek_Koneksi.UseVisualStyleBackColor = True
+        ' 
+        ' Process1
+        ' 
+        Process1.StartInfo.CreateNewProcessGroup = False
+        Process1.StartInfo.Domain = ""
+        Process1.StartInfo.LoadUserProfile = False
+        Process1.StartInfo.Password = Nothing
+        Process1.StartInfo.StandardErrorEncoding = Nothing
+        Process1.StartInfo.StandardInputEncoding = Nothing
+        Process1.StartInfo.StandardOutputEncoding = Nothing
+        Process1.StartInfo.UseCredentialsForNetworkingOnly = False
+        Process1.StartInfo.UserName = ""
+        Process1.SynchronizingObject = Me
+        ' 
+        ' btnBarang
+        ' 
+        btnBarang.Font = New Font("Segoe UI Semibold", 15.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnBarang.Location = New Point(50, 182)
+        btnBarang.Name = "btnBarang"
+        btnBarang.Size = New Size(167, 65)
+        btnBarang.TabIndex = 1
+        btnBarang.Text = "Data Barang"
+        btnBarang.UseVisualStyleBackColor = True
+        ' 
+        ' Form1
+        ' 
+        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(440, 450)
+        Controls.Add(btnBarang)
+        Controls.Add(Cek_Koneksi)
+        Name = "Form1"
+        Text = "Form1"
+        ResumeLayout(False)
+    End Sub
+
+    Friend WithEvents Cek_Koneksi As Button
+    Friend WithEvents Process1 As Process
+    Friend WithEvents btnBarang As Button
+
+End Class

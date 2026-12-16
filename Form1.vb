@@ -1,0 +1,68 @@
+﻿Public Class Form1
+    Private Sub Cek_Koneksi_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles Cek_Koneksi.Click
+        Try
+
+            BukaKoneksi()
+
+            MessageBox.Show(
+                "Koneksi SQLite Berhasil!",
+                "Informasi",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+            )
+
+            TutupKoneksi()
+
+        Catch ex As Exception
+
+            MessageBox.Show(
+                "Koneksi Gagal: " & ex.Message,
+                "Error",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error
+            )
+
+        End Try
+
+    End Sub
+
+    Private Sub Form1_Load(
+        sender As Object,
+        e As EventArgs
+    ) Handles MyBase.Load
+
+        'Try
+
+        '    Database.InitializeDatabase()
+
+        '    MessageBox.Show(
+        '        "Database dan tabel berhasil dibuat!",
+        '        "Informasi",
+        '        MessageBoxButtons.OK,
+        '        MessageBoxIcon.Information
+        '    )
+
+        'Catch ex As Exception
+
+        '    MessageBox.Show(
+        '        ex.Message,
+        '        "Database Error",
+        '        MessageBoxButtons.OK,
+        '        MessageBoxIcon.Error
+        '    )
+
+        'End Try
+
+    End Sub
+
+    Private Sub Button1_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnBarang.Click
+        Dim form As New FormBarang()
+        form.ShowDialog()
+    End Sub
+End Class
