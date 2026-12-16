@@ -1,5 +1,6 @@
 ﻿Imports Microsoft.Data.Sqlite
 Imports System.Data
+Imports System.Linq.Expressions
 
 Public Class FormBarang
 
@@ -49,7 +50,23 @@ Public Class FormBarang
 
     End Sub
 
-    Private Sub FormBarang_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+    Private Sub FormBarang_Load(
+        sender As Object,
+        e As EventArgs
+    ) Handles MyBase.Load
+
+        dgvBarang.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+
+        dgvBarang.MultiSelect = False
+
+        dgvBarang.ReadOnly = True
+
+        dgvBarang.AllowUserToAddRows = False
+
+        dgvBarang.AutoSizeColumnsMode =
+            DataGridViewAutoSizeColumnsMode.Fill
+
+        TampilBarang()
 
     End Sub
 
@@ -353,7 +370,50 @@ Public Class FormBarang
 
     End Sub
 
-    Private Sub txtCari_TextChanged(sender As Object, e As EventArgs) Handles txtCari.TextChanged
+    Private Sub txtCari_TextChanged(
+        sender As Object,
+        e As EventArgs
+    ) Handles txtCari.TextChanged
+
+        Try
+
+            Using conn = GetConnection()
+
+                conn.Open()
+
+                Dim sql As String =
+                 "SELECT * FROM Barang " &
+                    "WHERE KodeBarang LIKE $cari " &
+                    "OR NamaBarang LIKE $cari " &
+                    "OR Kategori LIKE $cari " &
+                    "ORDER BY IdBarang DESC"
+
+                Using cmd As New SqliteCommand(sql, conn)
+
+                    cmd.Parameters.AddWithValue(
+                        "$cari",
+                        "%" & txtCari.Text.Trim() & "%"
+                    )
+
+                    Using reader = cmd.ExecuteReader()
+
+                        Dim dt As New DataTable()
+                        dt.Load(reader)
+
+                        dgvBarang.DataSource = dt
+
+                    End Using
+
+                End Using
+
+            End Using
+
+        Catch ex As Exception
+
+            MessageBox.Show("Pencarian gagal: " & ex.Message)
+
+        End Try
 
     End Sub
+
 End Class
