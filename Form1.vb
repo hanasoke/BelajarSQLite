@@ -65,4 +65,14 @@
         Dim form As New FormBarang()
         form.ShowDialog()
     End Sub
+
+    Private Sub btnSupplier_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnSupplier.Click
+
+        Dim form As New FormSupplier()
+        form.ShowDialog()
+
+    End Sub
 End Class

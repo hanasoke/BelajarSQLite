@@ -25,6 +25,7 @@ Partial Class Form1
         Cek_Koneksi = New Button()
         Process1 = New Process()
         btnBarang = New Button()
+        btnSupplier = New Button()
         SuspendLayout()
         ' 
         ' Cek_Koneksi
@@ -53,18 +54,29 @@ Partial Class Form1
         ' btnBarang
         ' 
         btnBarang.Font = New Font("Segoe UI Semibold", 15.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnBarang.Location = New Point(50, 182)
+        btnBarang.Location = New Point(50, 150)
         btnBarang.Name = "btnBarang"
         btnBarang.Size = New Size(167, 65)
         btnBarang.TabIndex = 1
         btnBarang.Text = "Data Barang"
         btnBarang.UseVisualStyleBackColor = True
         ' 
+        ' btnSupplier
+        ' 
+        btnSupplier.Font = New Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnSupplier.Location = New Point(50, 232)
+        btnSupplier.Name = "btnSupplier"
+        btnSupplier.Size = New Size(167, 54)
+        btnSupplier.TabIndex = 2
+        btnSupplier.Text = "Data Supplier"
+        btnSupplier.UseVisualStyleBackColor = True
+        ' 
         ' Form1
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(440, 450)
+        Controls.Add(btnSupplier)
         Controls.Add(btnBarang)
         Controls.Add(Cek_Koneksi)
         Name = "Form1"
@@ -75,5 +87,6 @@ Partial Class Form1
     Friend WithEvents Cek_Koneksi As Button
     Friend WithEvents Process1 As Process
     Friend WithEvents btnBarang As Button
+    Friend WithEvents btnSupplier As Button
 
 End Class

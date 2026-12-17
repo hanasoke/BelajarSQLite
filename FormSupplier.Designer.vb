@@ -33,6 +33,8 @@ Partial Class FormSupplier
         dgvSupplier = New DataGridView()
         btnSimpan = New Button()
         btnEdit = New Button()
+        btnHapus = New Button()
+        btnReset = New Button()
         CType(dgvSupplier, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
@@ -136,11 +138,33 @@ Partial Class FormSupplier
         btnEdit.Text = "Edit"
         btnEdit.UseVisualStyleBackColor = True
         ' 
+        ' btnHapus
+        ' 
+        btnHapus.Font = New Font("Yu Gothic", 14.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        btnHapus.Location = New Point(180, 226)
+        btnHapus.Name = "btnHapus"
+        btnHapus.Size = New Size(104, 35)
+        btnHapus.TabIndex = 13
+        btnHapus.Text = "Hapus"
+        btnHapus.UseVisualStyleBackColor = True
+        ' 
+        ' btnReset
+        ' 
+        btnReset.Font = New Font("Yu Gothic", 14.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        btnReset.Location = New Point(291, 226)
+        btnReset.Name = "btnReset"
+        btnReset.Size = New Size(104, 35)
+        btnReset.TabIndex = 14
+        btnReset.Text = "Reset"
+        btnReset.UseVisualStyleBackColor = True
+        ' 
         ' FormSupplier
         ' 
-        AutoScaleDimensions = New SizeF(7.0F, 15.0F)
+        AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(800, 450)
+        Controls.Add(btnReset)
+        Controls.Add(btnHapus)
         Controls.Add(btnEdit)
         Controls.Add(btnSimpan)
         Controls.Add(dgvSupplier)
@@ -153,7 +177,7 @@ Partial Class FormSupplier
         Controls.Add(txtNamaSupplier)
         Controls.Add(lblName)
         Name = "FormSupplier"
-        Text = "s"
+        Text = "Form Supplier"
         CType(dgvSupplier, ComponentModel.ISupportInitialize).EndInit()
         ResumeLayout(False)
         PerformLayout()
@@ -172,4 +196,6 @@ Partial Class FormSupplier
     Friend WithEvents dgvSupplier As DataGridView
     Friend WithEvents btnSimpan As Button
     Friend WithEvents btnEdit As Button
+    Friend WithEvents btnHapus As Button
+    Friend WithEvents btnReset As Button
 End Class
