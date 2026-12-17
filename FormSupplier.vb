@@ -49,7 +49,35 @@ Public Class FormSupplier
 
     End Sub
 
-    Private Sub dgvSupplier_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvSupplier.CellContentClick
+    Private Sub dgvSupplier_CellContentClick(
+        sender As Object,
+        e As DataGridViewCellEventArgs
+    ) Handles dgvSupplier.CellContentClick
+
+        If e.RowIndex < 0 Then Return
+
+        Dim row As DataGridViewRow =
+            dgvSupplier.Rows(e.RowIndex)
+
+        selectedId =
+            Convert.ToInt32(row.Cells("IdSupplier").Value)
+
+        txtNamaSupplier.Text =
+            row.Cells("NamaSupplier").Value.ToString()
+
+        txtAlamat.Text =
+            If(
+                IsDBNull(row.Cells("Alamat").Value),
+                "",
+                row.Cells("Alamat").Value.ToString()
+            )
+
+        txtTelepon.Text =
+            If(
+                IsDBNull(row.Cells("Telepon").Value),
+                "",
+                row.Cells("Telepon").Value.ToString()
+            )
 
     End Sub
 
@@ -88,7 +116,9 @@ Public Class FormSupplier
                     "INSERT INTO Supplier " &
                     "(NamaSupplier, Alamat, Telepon)" &
                     "VALUES ($nama, $alamat, $telepon)"
+
                 Using cmd As New SqliteCommand(sql, conn)
+
                     cmd.Parameters.AddWithValue(
                         "$nama", txtNamaSupplier.Text.Trim()
                     )
@@ -114,11 +144,71 @@ Public Class FormSupplier
 
         Catch ex As Exception
 
+            MessageBox.Show("Gagal menyimpan supplier: " & ex.Message)
+
         End Try
 
     End Sub
 
-    Private Sub btnHapus_Click(sender As Object, e As EventArgs) Handles btnHapus.Click
+    Private Sub btnHapus_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnHapus.Click
+
+        If selectedId = 0 Then
+
+            MessageBox.Show("Pilih supplier yang ingin dihapus!")
+            Return
+
+        End If
+
+        Dim konfirmasi As DialogResult =
+            MessageBox.Show(
+                "Apakah kamu yakin ingin menghapus supplier ini?",
+                "Konfirmasi",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            )
+
+        If konfirmasi <> DialogResult.Yes Then Return
+
+        Try
+
+            Using conn = GetConnection()
+
+                conn.Open()
+
+                Dim sql As String =
+                    "DELETE FROM Supplier WHERE IdSupplier = $id"
+
+                Using cmd As New SqliteCommand(sql, conn)
+
+                    cmd.Parameters.AddWithValue("$id", selectedId)
+
+                    cmd.ExecuteNonQuery()
+
+                End Using
+
+            End Using
+
+            MessageBox.Show("Supplier berhasil dihapus!")
+
+            TampilSupplier()
+            ResetForm()
+
+        Catch ex As SqliteException When ex.SqliteErrorCode = 19
+
+            MessageBox.Show(
+                "Supplier tidak dapat dihapus karena sudah digunakan dalam transaksi pembelian."
+            )
+
+        Catch ex As Exception
+
+            MessageBox.Show("Gagal menghapus supplier: " & ex.Message)
+
+        End Try
+
+
 
     End Sub
 

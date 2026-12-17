@@ -115,7 +115,7 @@ Partial Class FormSupplier
         dgvSupplier.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
         dgvSupplier.Location = New Point(429, 77)
         dgvSupplier.Name = "dgvSupplier"
-        dgvSupplier.Size = New Size(359, 245)
+        dgvSupplier.Size = New Size(677, 245)
         dgvSupplier.TabIndex = 10
         ' 
         ' btnSimpan
@@ -162,7 +162,7 @@ Partial Class FormSupplier
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(800, 450)
+        ClientSize = New Size(1121, 450)
         Controls.Add(btnReset)
         Controls.Add(btnHapus)
         Controls.Add(btnEdit)

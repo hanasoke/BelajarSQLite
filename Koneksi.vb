@@ -1,4 +1,5 @@
-﻿Imports Microsoft.Data.Sqlite
+﻿Imports System.IO
+Imports Microsoft.Data.Sqlite
 
 Module Koneksi
     Public conn As SqliteConnection
@@ -21,4 +22,5 @@ Module Koneksi
         End If
 
     End Sub
+
 End Module
