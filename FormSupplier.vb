@@ -85,7 +85,75 @@ Public Class FormSupplier
 
     End Sub
 
-    Private Sub btnEdit_Click(sender As Object, e As EventArgs) Handles btnEdit.Click
+    ' ==================================
+    ' 4. MENGEDIT SUPPLIER
+    ' ==================================
+    Private Sub btnEdit_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnEdit.Click
+
+        If selectedId = 0 Then
+
+            MessageBox.Show("Pilih supplier yang ingin diedit!")
+            Return
+
+        End If
+
+        If txtNamaSupplier.Text.Trim() = "" Then
+
+            MessageBox.Show("Nama supplier wajib diisi!")
+            Return
+
+        End If
+
+        Try
+            Using conn = GetConnection()
+
+                conn.Open()
+
+                Dim sql As String =
+                    "UPDATE Supplier SET " &
+                    "NamaSupplier = $nama, " &
+                    "Alamat = $alamat, " &
+                    "Telepon = $telepon " &
+                    "WHERE IdSupplier = $id"
+
+                Using cmd As New SqliteCommand(sql, conn)
+
+                    cmd.Parameters.AddWithValue(
+                        "$nama", txtNamaSupplier.Text.Trim()
+                    )
+
+                    cmd.Parameters.AddWithValue(
+                        "$alamat", txtAlamat.Text.Trim()
+                    )
+
+                    cmd.Parameters.AddWithValue(
+                        "$telepon", txtTelepon.Text.Trim()
+                    )
+
+                    cmd.Parameters.AddWithValue(
+                        "$id",
+                        selectedId
+                    )
+
+                    cmd.ExecuteNonQuery()
+
+                End Using
+
+            End Using
+
+            MessageBox.Show("Supplier berhasil diperbarui!")
+
+            TampilSupplier()
+            ResetForm()
+
+        Catch ex As Exception
+
+            MessageBox.Show("Gagal memperbarui supplier: " & ex.Message)
+
+        End Try
 
     End Sub
 
@@ -150,6 +218,9 @@ Public Class FormSupplier
 
     End Sub
 
+    ' ==================================
+    ' 5. MENGHAPUS SUPPLIER
+    ' ==================================
     Private Sub btnHapus_Click(
         sender As Object,
         e As EventArgs
@@ -208,15 +279,65 @@ Public Class FormSupplier
 
         End Try
 
+    End Sub
 
+    Private Sub btnReset_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnReset.Click
+
+        ResetForm()
 
     End Sub
 
-    Private Sub btnReset_Click(sender As Object, e As EventArgs) Handles btnReset.Click
+    ' ==================================
+    ' 7. PENCARIAN SUPPLIER
+    ' ==================================
 
-    End Sub
+    Private Sub txtCari_TextChanged(
+        sender As Object,
+        e As EventArgs
+    ) Handles txtCari.TextChanged
 
-    Private Sub txtCari_TextChanged(sender As Object, e As EventArgs) Handles txtCari.TextChanged
+        Try
+
+            Using conn = GetConnection()
+
+                conn.Open()
+
+                Dim sql As String =
+                    "SELECT IdSupplier, NamaSupplier, Alamat, Telepon " &
+                    "FROM Supplier " &
+                    "WHERE NamaSupplier LIKE $cari " &
+                    "OR Alamat LIKE $cari " &
+                    "OR Telepon LIKE $cari " &
+                    "ORDER BY IdSupplier DESC"
+
+                Using cmd As New SqliteCommand(sql, conn)
+
+                    cmd.Parameters.AddWithValue(
+                        "$cari",
+                        "%" & txtCari.Text.Trim() & "%"
+                    )
+
+                    Using reader = cmd.ExecuteReader()
+
+                        Dim dt As New DataTable()
+                        dt.Load(reader)
+
+                        dgvSupplier.DataSource = dt
+
+                    End Using
+
+                End Using
+
+            End Using
+
+        Catch ex As Exception
+
+            MessageBox.Show("Pencarian gagal: " & ex.Message)
+
+        End Try
 
     End Sub
 
