@@ -26,6 +26,7 @@ Partial Class Form1
         Process1 = New Process()
         btnBarang = New Button()
         btnSupplier = New Button()
+        btnPembelian = New Button()
         SuspendLayout()
         ' 
         ' Cek_Koneksi
@@ -71,11 +72,23 @@ Partial Class Form1
         btnSupplier.Text = "Data Supplier"
         btnSupplier.UseVisualStyleBackColor = True
         ' 
+        ' btnPembelian
+        ' 
+        btnPembelian.BackColor = SystemColors.Control
+        btnPembelian.Font = New Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnPembelian.Location = New Point(50, 305)
+        btnPembelian.Name = "btnPembelian"
+        btnPembelian.Size = New Size(167, 54)
+        btnPembelian.TabIndex = 3
+        btnPembelian.Text = "Pembelian"
+        btnPembelian.UseVisualStyleBackColor = False
+        ' 
         ' Form1
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(440, 450)
+        Controls.Add(btnPembelian)
         Controls.Add(btnSupplier)
         Controls.Add(btnBarang)
         Controls.Add(Cek_Koneksi)
@@ -88,5 +101,6 @@ Partial Class Form1
     Friend WithEvents Process1 As Process
     Friend WithEvents btnBarang As Button
     Friend WithEvents btnSupplier As Button
+    Friend WithEvents btnPembelian As Button
 
 End Class

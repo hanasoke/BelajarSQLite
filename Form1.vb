@@ -75,4 +75,14 @@
         form.ShowDialog()
 
     End Sub
+
+    Private Sub btnPembelian_Click(
+        sender As Object, e As EventArgs
+    ) Handles btnPembelian.Click
+
+        Dim form As New FormPembelian
+
+        form.ShowDialog()
+
+    End Sub
 End Class
