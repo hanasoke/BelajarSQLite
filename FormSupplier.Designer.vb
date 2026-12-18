@@ -50,6 +50,7 @@ Partial Class FormSupplier
         ' 
         ' txtNamaSupplier
         ' 
+        txtNamaSupplier.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         txtNamaSupplier.Location = New Point(180, 23)
         txtNamaSupplier.Multiline = True
         txtNamaSupplier.Name = "txtNamaSupplier"
@@ -68,6 +69,7 @@ Partial Class FormSupplier
         ' 
         ' txtAlamat
         ' 
+        txtAlamat.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         txtAlamat.Location = New Point(180, 77)
         txtAlamat.Multiline = True
         txtAlamat.Name = "txtAlamat"
@@ -76,6 +78,7 @@ Partial Class FormSupplier
         ' 
         ' txtTelepon
         ' 
+        txtTelepon.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         txtTelepon.Location = New Point(180, 130)
         txtTelepon.Multiline = True
         txtTelepon.Name = "txtTelepon"
