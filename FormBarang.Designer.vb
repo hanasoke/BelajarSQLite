@@ -58,6 +58,7 @@ Partial Class FormBarang
         ' 
         ' txtKode
         ' 
+        txtKode.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         txtKode.Location = New Point(179, 39)
         txtKode.Multiline = True
         txtKode.Name = "txtKode"
@@ -76,6 +77,7 @@ Partial Class FormBarang
         ' 
         ' txtNama
         ' 
+        txtNama.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         txtNama.Location = New Point(179, 96)
         txtNama.Multiline = True
         txtNama.Name = "txtNama"
@@ -94,6 +96,7 @@ Partial Class FormBarang
         ' 
         ' txtKategori
         ' 
+        txtKategori.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         txtKategori.Location = New Point(179, 152)
         txtKategori.Multiline = True
         txtKategori.Name = "txtKategori"
@@ -102,6 +105,7 @@ Partial Class FormBarang
         ' 
         ' txtSatuan
         ' 
+        txtSatuan.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         txtSatuan.Location = New Point(179, 208)
         txtSatuan.Multiline = True
         txtSatuan.Name = "txtSatuan"
@@ -120,6 +124,7 @@ Partial Class FormBarang
         ' 
         ' txtStok
         ' 
+        txtStok.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         txtStok.Location = New Point(180, 262)
         txtStok.Multiline = True
         txtStok.Name = "txtStok"
@@ -138,6 +143,7 @@ Partial Class FormBarang
         ' 
         ' txtHargaBeli
         ' 
+        txtHargaBeli.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         txtHargaBeli.Location = New Point(179, 314)
         txtHargaBeli.Multiline = True
         txtHargaBeli.Name = "txtHargaBeli"
@@ -226,6 +232,7 @@ Partial Class FormBarang
         ' 
         ' txtHargaJual
         ' 
+        txtHargaJual.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         txtHargaJual.Location = New Point(179, 364)
         txtHargaJual.Multiline = True
         txtHargaJual.Name = "txtHargaJual"
@@ -244,7 +251,7 @@ Partial Class FormBarang
         ' 
         ' FormBarang
         ' 
-        AutoScaleDimensions = New SizeF(7.0F, 15.0F)
+        AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(1470, 518)
         Controls.Add(lblHargaBeli)

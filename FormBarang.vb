@@ -152,6 +152,7 @@ Public Class FormBarang
             MessageBox.Show("Data barang berhasil diperbarui!")
 
             TampilBarang()
+            ResetForm()
 
         Catch ex As SqliteException When ex.SqliteErrorCode = 19
 

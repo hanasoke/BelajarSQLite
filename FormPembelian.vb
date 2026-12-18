@@ -187,13 +187,34 @@ Public Class FormPembelian
 
     End Sub
 
-
+    ' =========================================
+    ' 10. LOAD FORM
+    ' =========================================
     Private Sub FormPembelian_Load(
         sender As Object,
         e As EventArgs
     ) Handles MyBase.Load
 
+        dtpTanggal.Format =
+            DateTimePickerFormat.Custom
 
+        dtpTanggal.CustomFormat =
+            "dd-MM-yyyy"
+
+        dgvDetail.SelectionMode =
+            DataGridViewSelectionMode.FullRowSelect
+
+        dgvDetail.MultiSelect = False
+        dgvDetail.ReadOnly = True
+        dgvDetail.AllowUserToAddRows = False
+
+        dgvDetail.AutoSizeColumnsMode =
+            DataGridViewAutoSizeColumnsMode.Fill
+
+        BuatKeranjang()
+        LoadSupplier()
+        LoadBarang()
+        HitungTotal()
 
     End Sub
 
