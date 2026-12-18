@@ -32,8 +32,8 @@ Partial Class FormPembelian
         lblTotal = New Label()
         btnSimpan = New Button()
         btnReset = New Button()
-        DataGridView1 = New DataGridView()
-        CType(DataGridView1, ComponentModel.ISupportInitialize).BeginInit()
+        dgvDetail = New DataGridView()
+        CType(dgvDetail, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
         ' cmbSupplier
@@ -127,20 +127,20 @@ Partial Class FormPembelian
         btnReset.Text = "Reset"
         btnReset.UseVisualStyleBackColor = True
         ' 
-        ' DataGridView1
+        ' dgvDetail
         ' 
-        DataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        DataGridView1.Location = New Point(12, 212)
-        DataGridView1.Name = "DataGridView1"
-        DataGridView1.Size = New Size(662, 309)
-        DataGridView1.TabIndex = 10
+        dgvDetail.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        dgvDetail.Location = New Point(12, 212)
+        dgvDetail.Name = "dgvDetail"
+        dgvDetail.Size = New Size(662, 309)
+        dgvDetail.TabIndex = 10
         ' 
         ' FormPembelian
         ' 
         AutoScaleDimensions = New SizeF(6F, 13F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(686, 533)
-        Controls.Add(DataGridView1)
+        Controls.Add(dgvDetail)
         Controls.Add(btnReset)
         Controls.Add(btnSimpan)
         Controls.Add(lblTotal)
@@ -154,7 +154,7 @@ Partial Class FormPembelian
         Font = New Font("Microsoft Sans Serif", 8.25F)
         Name = "FormPembelian"
         Text = "FormPembelian"
-        CType(DataGridView1, ComponentModel.ISupportInitialize).EndInit()
+        CType(dgvDetail, ComponentModel.ISupportInitialize).EndInit()
         ResumeLayout(False)
         PerformLayout()
     End Sub
@@ -169,5 +169,5 @@ Partial Class FormPembelian
     Friend WithEvents lblTotal As Label
     Friend WithEvents btnSimpan As Button
     Friend WithEvents btnReset As Button
-    Friend WithEvents DataGridView1 As DataGridView
+    Friend WithEvents dgvDetail As DataGridView
 End Class
