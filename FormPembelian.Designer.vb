@@ -120,7 +120,7 @@ Partial Class FormPembelian
         ' btnReset
         ' 
         btnReset.Font = New Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnReset.Location = New Point(396, 52)
+        btnReset.Location = New Point(347, 60)
         btnReset.Name = "btnReset"
         btnReset.Size = New Size(63, 34)
         btnReset.TabIndex = 9

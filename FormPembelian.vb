@@ -104,7 +104,7 @@ Public Class FormPembelian
         e As EventArgs
     ) Handles btnTambah.Click
 
-        If cmbBarang.SelectedIndex Then
+        If cmbBarang.SelectedIndex < 0 Then
 
             MessageBox.Show("Pilih barang terlebih dahulu!")
             Return
@@ -114,53 +114,52 @@ Public Class FormPembelian
         Dim jumlah As Integer
         Dim harga As Decimal
 
-        If Not Integer.TryParse(txtJumlah.Text, jumlah) OrElse
-            jumlah <= 0 Then
+        If Not Integer.TryParse(txtJumlah.Text, jumlah) _
+            OrElse jumlah <= 0 Then
 
-            MessageBox.Show("Jumlah harus lebih besar dari nol!")
+            MessageBox.Show("Jumlah harus lebih besar dari 0!")
             Return
 
         End If
 
-        If Not Decimal.TryParse(
-                txtHarga.Text,
-                NumberStyles.Number,
-                CultureInfo.CurrentCulture,
-                harga
-            ) OrElse harga <= 0 Then
+        If Not Decimal.TryParse(txtHarga.Text, harga) _
+            OrElse harga < 0 Then
 
-            MessageBox.Show("Harga harus lebih besar dari nol!")
+            MessageBox.Show("Harga tidak valid!")
             Return
 
         End If
 
-        Dim selectedRow As DataRowView =
-            TryCast(cmbBarang.SelectedItem, DataRowView)
+        Dim barang As DataRowView =
+            DirectCast(cmbBarang.SelectedItem, DataRowView)
 
         Dim idBarang As Integer =
-            Convert.ToInt32(selectedRow("IdBarang"))
+            Convert.ToInt32(barang("IdBarang"))
 
-        Dim kode As String =
-            selectedRow("KodeBarang").ToString()
+        Dim kodeBarang As String =
+            barang("KodeBarang").ToString()
 
-        Dim nama As String =
-            selectedRow("NamaBarang").ToString()
+        Dim namaBarang As String =
+            barang("NamaBarang").ToString()
 
         Dim subtotal As Decimal = jumlah * harga
 
         dtDetail.Rows.Add(
             idBarang,
-            kode,
-            nama,
+            kodeBarang,
+            namaBarang,
             jumlah,
             harga,
             subtotal
         )
 
+        dgvDetail.DataSource = dtDetail
+
         HitungTotal()
 
         txtJumlah.Clear()
         txtHarga.Clear()
+
         cmbBarang.SelectedIndex = -1
 
     End Sub
