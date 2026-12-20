@@ -1,10 +1,37 @@
 ﻿Imports Microsoft.Data.Sqlite
 Imports System.Data
 Imports System.Globalization
+Imports System.Globalizations
 
 Public Class FormPembelian
 
     Private dtDetail As New DataTable()
+    Private ReadOnly rupiahCulture As CultureInfo =
+        CultureInfo.GetCultureInfo("id-ID")
+
+    Private Sub AturFormatGrid()
+
+        If dgvDetail.Columns.Count = 0 Then
+            Return
+        End If
+
+        dgvDetail.Columns("Harga").DefaultCellStyle.Format = "C0"
+        dgvDetail.Columns("Harga").DefaultCellStyle.FormatProvider =
+        rupiahCulture
+
+        dgvDetail.Columns("Subtotal").DefaultCellStyle.Format = "C0"
+        dgvDetail.Columns("Subtotal").DefaultCellStyle.FormatProvider =
+        rupiahCulture
+
+        dgvDetail.Columns("Jumlah").DefaultCellStyle.Format = "N0"
+
+        dgvDetail.Columns("Harga").DefaultCellStyle.Alignment =
+        DataGridViewContentAlignment.MiddleRight
+
+        dgvDetail.Columns("Subtotal").DefaultCellStyle.Alignment =
+        DataGridViewContentAlignment.MiddleRight
+
+    End Sub
 
     ' =========================================
     ' 1. MEMBUAT KERANJANG PEMBELIAN
@@ -374,7 +401,7 @@ Public Class FormPembelian
                         Environment.NewLine &
                         "Nomor Transaksi: " & idPembelian &
                         Environment.NewLine &
-                        "Total: " & total.ToString("C2"),
+                        "Total: " & total.ToString("C0", rupiahCulture),
                         "Berhasil",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information
@@ -456,8 +483,8 @@ Public Class FormPembelian
 
         Next
 
-        lblTotal.Text =
-            "Total: " & total.ToString("C2")
+        lblTotal.Text = "Total: " &
+                        total.ToString("C0", rupiahCulture)
 
     End Sub
 
@@ -508,6 +535,7 @@ Public Class FormPembelian
         BuatKeranjang()
         LoadSupplier()
         LoadBarang()
+        AturFormatGrid()
         HitungTotal()
 
     End Sub
