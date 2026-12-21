@@ -11,7 +11,9 @@ Public Class FormRiwayatPembelian
     ' MENAMPILKAN RIWAYAT PEMBELIAN
     ' =====================================
     Private Sub TampilPembelian()
+
         Try
+
             Using conn = GetConnection()
 
                 conn.Open()
@@ -36,14 +38,15 @@ Public Class FormRiwayatPembelian
                         "%" & txtCari.Text.Trim() & "%"
                     )
 
-                    Using adapter As New SqliteDataAdapter(cmd)
+                    Dim dt As New DataTable()
 
-                        Dim dt As New DataTable()
+                    Using reader = cmd.ExecuteReader()
 
-                        adapter.Fill(dt)
+                        dt.Load(reader)
 
-                        dgvPembelian.DataSource = dt
                     End Using
+
+                    dgvPembelian.DataSource = dt
 
                 End Using
 
@@ -55,7 +58,10 @@ Public Class FormRiwayatPembelian
 
             MessageBox.Show(
                 "Gagal menampilkan riwayat pembelian: " &
-                ex.Message
+                ex.Message,
+                "Error",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error
             )
 
         End Try
@@ -76,15 +82,47 @@ Public Class FormRiwayatPembelian
             .SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect
 
+            .MultiSelect = False
+            .AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnMode.Fill
 
-
-
+            .RowHeadersVisible = False
 
         End With
 
+        If dgvPembelian.Columns.Contains("IdPembelian") Then
+
+            dgvPembelian.Columns("IdPembelian").HeaderText =
+                "Nomor Transaksi"
+
+            dgvPembelian.Columns("TanggalPembelian").HeaderText =
+                "Tanggal Pembelian"
+
+            dgvPembelian.Columns("NamaSupplier").HeaderText =
+                "Supplier"
+
+            dgvPembelian.Columns("Total").DefaultCellStyle.Format =
+                "C0"
+
+            dgvPembelian.Columns("Total").DefaultCellStyle.FormatProvider =
+                rupiahCulture
+
+            dgvPembelian.Columns("Total").DefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleRight
+
+        End If
+
     End Sub
 
-    Private Sub FormRiwayatPembelian_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+    ' =====================================
+    ' FORM LOAD
+    ' =====================================
+    Private Sub FormRiwayatPembelian_Load(
+        sender As Object,
+        e As EventArgs
+    ) Handles MyBase.Load
+
+        TampilPembelian()
 
     End Sub
 End Class
