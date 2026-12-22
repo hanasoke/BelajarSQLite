@@ -125,4 +125,30 @@ Public Class FormRiwayatPembelian
         TampilPembelian()
 
     End Sub
+
+    Private Sub btnCari_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnCari.Click
+
+        TampilPembelian()
+
+    End Sub
+
+    ' =====================================
+    ' REFRESH DATA
+    ' =====================================
+    Private Sub btnRefresh_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnRefresh.Click
+
+        txtCari.Clear()
+        TampilPembelian()
+
+    End Sub
+
+    Private Sub btnDetail_Click(sender As Object, e As EventArgs) Handles btnDetail.Click
+
+    End Sub
 End Class
