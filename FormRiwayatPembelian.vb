@@ -4,6 +4,8 @@ Imports System.Globalization
 
 Public Class FormRiwayatPembelian
 
+    Private ReadOnly idPembelian As Integer
+
     Private ReadOnly rupiahCulture As CultureInfo =
         CultureInfo.GetCultureInfo("id-ID")
 
@@ -148,7 +150,34 @@ Public Class FormRiwayatPembelian
 
     End Sub
 
-    Private Sub btnDetail_Click(sender As Object, e As EventArgs) Handles btnDetail.Click
+    ' =====================================
+    ' MELIHAT DETAIL PEMBELIAN
+    ' =====================================
+    Private Sub btnDetail_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnDetail.Click
+
+        If dgvPembelian.CurrentRow Is Nothing Then
+
+            MessageBox.Show(
+                "Pilih transaksi terlebih dahulu!"
+            )
+
+            Return
+
+        End If
+
+        Dim idPembelian As Integer =
+            Convert.ToInt32(
+                dgvPembelian.CurrentRow.Cells(
+                    "IdPembelian"
+                ).Value
+            )
+
+        Dim form As New FormDetailPembelian()
+
+        form.ShowDialog()
 
     End Sub
 End Class
