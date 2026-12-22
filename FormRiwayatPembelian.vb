@@ -175,9 +175,13 @@ Public Class FormRiwayatPembelian
                 ).Value
             )
 
-        Dim form As New FormDetailPembelian()
+        Dim form As New FormDetailPembelian(idPembelian)
 
         form.ShowDialog()
+
+    End Sub
+
+    Private Sub dgvPembelian_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvPembelian.CellContentClick
 
     End Sub
 End Class
