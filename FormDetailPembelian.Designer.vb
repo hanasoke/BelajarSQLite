@@ -28,6 +28,7 @@ Partial Class FormDetailPembelian
         lblSupplier = New Label()
         lblTotal = New Label()
         dgvDetail = New DataGridView()
+        btnTutup = New Button()
         CType(dgvDetail, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
@@ -89,11 +90,21 @@ Partial Class FormDetailPembelian
         dgvDetail.Size = New Size(736, 100)
         dgvDetail.TabIndex = 5
         ' 
+        ' btnTutup
+        ' 
+        btnTutup.Location = New Point(713, 26)
+        btnTutup.Name = "btnTutup"
+        btnTutup.Size = New Size(75, 33)
+        btnTutup.TabIndex = 6
+        btnTutup.Text = "Close"
+        btnTutup.UseVisualStyleBackColor = True
+        ' 
         ' FormDetailPembelian
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(800, 450)
+        Controls.Add(btnTutup)
         Controls.Add(dgvDetail)
         Controls.Add(lblTotal)
         Controls.Add(lblSupplier)
@@ -113,4 +124,5 @@ Partial Class FormDetailPembelian
     Friend WithEvents lblSupplier As Label
     Friend WithEvents lblTotal As Label
     Friend WithEvents dgvDetail As DataGridView
+    Friend WithEvents btnTutup As Button
 End Class
