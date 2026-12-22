@@ -27,6 +27,7 @@ Partial Class Form1
         btnBarang = New Button()
         btnSupplier = New Button()
         btnPembelian = New Button()
+        btnRiwayatPembelian = New Button()
         SuspendLayout()
         ' 
         ' Cek_Koneksi
@@ -83,11 +84,22 @@ Partial Class Form1
         btnPembelian.Text = "Pembelian"
         btnPembelian.UseVisualStyleBackColor = False
         ' 
+        ' btnRiwayatPembelian
+        ' 
+        btnRiwayatPembelian.Font = New Font("Yu Gothic UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnRiwayatPembelian.Location = New Point(248, 65)
+        btnRiwayatPembelian.Name = "btnRiwayatPembelian"
+        btnRiwayatPembelian.Size = New Size(169, 58)
+        btnRiwayatPembelian.TabIndex = 4
+        btnRiwayatPembelian.Text = "Riwayat Pembelian"
+        btnRiwayatPembelian.UseVisualStyleBackColor = True
+        ' 
         ' Form1
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(440, 450)
+        Controls.Add(btnRiwayatPembelian)
         Controls.Add(btnPembelian)
         Controls.Add(btnSupplier)
         Controls.Add(btnBarang)
@@ -102,5 +114,6 @@ Partial Class Form1
     Friend WithEvents btnBarang As Button
     Friend WithEvents btnSupplier As Button
     Friend WithEvents btnPembelian As Button
+    Friend WithEvents btnRiwayatPembelian As Button
 
 End Class

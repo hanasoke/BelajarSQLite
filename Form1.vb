@@ -85,4 +85,16 @@
         form.ShowDialog()
 
     End Sub
+
+    Private Sub btnRiwayatPembelian_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnRiwayatPembelian.Click
+
+        Dim form As New FormRiwayatPembelian()
+
+        form.ShowDialog()
+
+
+    End Sub
 End Class
