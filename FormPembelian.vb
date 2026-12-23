@@ -1,7 +1,6 @@
 ﻿Imports Microsoft.Data.Sqlite
 Imports System.Data
 Imports System.Globalization
-Imports System.Globalizations
 
 Public Class FormPembelian
 
