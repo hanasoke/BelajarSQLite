@@ -64,6 +64,24 @@ Module Database
                     FOREIGN KEY (IdBarang)
                         REFERENCES Barang(IdBarang)
                 );
+
+                CREATE TABLE IF NOT EXISTS Pemakaian (
+                    IdPemakaian INTEGER PRIMARY KEY AUTOINCREMENT,
+                    TanggalPemakaian TEXT NOT NULL,
+                    Keterangan TEXT,
+                    TotalItem INTEGER NOT NULL DEFAULT 0
+                );
+
+                CREATE TABLE IF NOT EXISTS DetailPemakaian (
+                    IdDetail INTEGER PRIMARY KEY AUTOINCREMENT,
+                    IdPemakaian INTEGER NOT NULL,
+                    IdBarang INTEGER NOT NULL,
+                    Jumlah INTEGER NOT NULL,
+                    FOREIGN KEY (IdPemakaian)
+                        REFERENCES Pemakaian(IdPemakaian),
+                    FOREIGN KEY (IdBarang)
+                        REFERENCES Barang(IdBarang)
+                );
             "
 
             Using cmd As New SqliteCommand(sql, conn)
