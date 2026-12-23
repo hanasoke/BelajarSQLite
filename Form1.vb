@@ -96,4 +96,15 @@
         form.ShowDialog()
 
     End Sub
+
+    Private Sub btnPakaiBarang_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnPakaiBarang.Click
+
+        Dim form As New FormPemakaianBarang()
+
+        form.ShowDialog()
+
+    End Sub
 End Class
