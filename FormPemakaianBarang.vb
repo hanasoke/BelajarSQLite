@@ -48,7 +48,7 @@ Public Class FormPemakaianBarang
 
                     Dim dt As New DataTable()
 
-                    Using reader = cmd.ExecuteReader
+                    Using reader = cmd.ExecuteReader()
 
                         dt.Load(reader)
 
@@ -61,9 +61,7 @@ Public Class FormPemakaianBarang
 
                 End Using
 
-
             End Using
-
 
         Catch ex As Exception
 
@@ -224,6 +222,9 @@ Public Class FormPemakaianBarang
             MessageBox.Show(
                 "Jumlah pemakaian harus lebih dari 0!"
             )
+
+            Return
+
         End If
 
         Dim barang As DataRowView =
@@ -242,6 +243,7 @@ Public Class FormPemakaianBarang
             barang("NamaBarang").ToString()
 
         If stok <= 0 Then
+
             MessageBox.Show(
                 "Stok barang sudah habis!" &
                 Environment.NewLine &
@@ -518,4 +520,31 @@ Public Class FormPemakaianBarang
 
     End Sub
 
+    ' =====================================
+    ' HAPUS BARANG DARI KERANJANG
+    ' =====================================
+    Private Sub btnHapus_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnHapus.Click
+
+        If dgvDetail.CurrentRow Is Nothing Then
+
+            MessageBox.Show("Pilih barang yang ingin dihapus!")
+            Return
+
+        End If
+
+        Dim index As Integer =
+            dgvDetail.CurrentRow.Index
+
+        If index >= 0 AndAlso index < dtDetail.Rows.Count Then
+
+            dtDetail.Rows.RemoveAt(index)
+
+        End If
+
+        HitungTotal()
+
+    End Sub
 End Class
