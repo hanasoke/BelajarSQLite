@@ -24,10 +24,10 @@ Partial Class FormPemakaianBarang
     Private Sub InitializeComponent()
         dtpTanggal = New DateTimePicker()
         txtKeterangan = New TextBox()
-        ComboBox1 = New ComboBox()
+        cmbBarang = New ComboBox()
         txtStok = New TextBox()
         txtJumlah = New TextBox()
-        Label1 = New Label()
+        lblTotalItem = New Label()
         btnTambah = New Button()
         btnHapus = New Button()
         btnSimpan = New Button()
@@ -57,14 +57,14 @@ Partial Class FormPemakaianBarang
         txtKeterangan.Size = New Size(282, 102)
         txtKeterangan.TabIndex = 1
         ' 
-        ' ComboBox1
+        ' cmbBarang
         ' 
-        ComboBox1.AllowDrop = True
-        ComboBox1.FormattingEnabled = True
-        ComboBox1.Location = New Point(330, 54)
-        ComboBox1.Name = "ComboBox1"
-        ComboBox1.Size = New Size(282, 23)
-        ComboBox1.TabIndex = 2
+        cmbBarang.AllowDrop = True
+        cmbBarang.FormattingEnabled = True
+        cmbBarang.Location = New Point(330, 54)
+        cmbBarang.Name = "cmbBarang"
+        cmbBarang.Size = New Size(282, 23)
+        cmbBarang.TabIndex = 2
         ' 
         ' txtStok
         ' 
@@ -84,15 +84,15 @@ Partial Class FormPemakaianBarang
         txtJumlah.Size = New Size(153, 30)
         txtJumlah.TabIndex = 4
         ' 
-        ' Label1
+        ' lblTotalItem
         ' 
-        Label1.AutoSize = True
-        Label1.Font = New Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label1.Location = New Point(382, 237)
-        Label1.Name = "Label1"
-        Label1.Size = New Size(229, 25)
-        Label1.TabIndex = 5
-        Label1.Text = "Total Barang yang dipakai"
+        lblTotalItem.AutoSize = True
+        lblTotalItem.Font = New Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        lblTotalItem.Location = New Point(382, 237)
+        lblTotalItem.Name = "lblTotalItem"
+        lblTotalItem.Size = New Size(229, 25)
+        lblTotalItem.TabIndex = 5
+        lblTotalItem.Text = "Total Barang yang dipakai"
         ' 
         ' btnTambah
         ' 
@@ -207,10 +207,10 @@ Partial Class FormPemakaianBarang
         Controls.Add(btnSimpan)
         Controls.Add(btnHapus)
         Controls.Add(btnTambah)
-        Controls.Add(Label1)
+        Controls.Add(lblTotalItem)
         Controls.Add(txtJumlah)
         Controls.Add(txtStok)
-        Controls.Add(ComboBox1)
+        Controls.Add(cmbBarang)
         Controls.Add(txtKeterangan)
         Controls.Add(dtpTanggal)
         Name = "FormPemakaianBarang"
@@ -222,10 +222,10 @@ Partial Class FormPemakaianBarang
 
     Friend WithEvents dtpTanggal As DateTimePicker
     Friend WithEvents txtKeterangan As TextBox
-    Friend WithEvents ComboBox1 As ComboBox
+    Friend WithEvents cmbBarang As ComboBox
     Friend WithEvents txtStok As TextBox
     Friend WithEvents txtJumlah As TextBox
-    Friend WithEvents Label1 As Label
+    Friend WithEvents lblTotalItem As Label
     Friend WithEvents btnTambah As Button
     Friend WithEvents btnHapus As Button
     Friend WithEvents btnSimpan As Button
