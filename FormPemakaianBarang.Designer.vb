@@ -97,7 +97,7 @@ Partial Class FormPemakaianBarang
         ' btnTambah
         ' 
         btnTambah.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        btnTambah.Location = New Point(331, 194)
+        btnTambah.Location = New Point(14, 223)
         btnTambah.Name = "btnTambah"
         btnTambah.Size = New Size(280, 36)
         btnTambah.TabIndex = 6
@@ -117,7 +117,7 @@ Partial Class FormPemakaianBarang
         ' btnSimpan
         ' 
         btnSimpan.Font = New Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        btnSimpan.Location = New Point(12, 223)
+        btnSimpan.Location = New Point(333, 194)
         btnSimpan.Name = "btnSimpan"
         btnSimpan.Size = New Size(282, 36)
         btnSimpan.TabIndex = 8
