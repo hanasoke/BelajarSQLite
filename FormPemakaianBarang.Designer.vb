@@ -22,7 +22,7 @@ Partial Class FormPemakaianBarang
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        DateTimePicker1 = New DateTimePicker()
+        dtpTanggal = New DateTimePicker()
         txtKeterangan = New TextBox()
         ComboBox1 = New ComboBox()
         txtStok = New TextBox()
@@ -33,68 +33,73 @@ Partial Class FormPemakaianBarang
         btnSimpan = New Button()
         btnReset = New Button()
         dgvDetail = New DataGridView()
+        lblTanggal = New Label()
+        lblKeterangan = New Label()
+        lblBarang = New Label()
+        lblStock = New Label()
+        lblJumlah = New Label()
         CType(dgvDetail, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
-        ' DateTimePicker1
+        ' dtpTanggal
         ' 
-        DateTimePicker1.Location = New Point(80, 27)
-        DateTimePicker1.Name = "DateTimePicker1"
-        DateTimePicker1.Size = New Size(222, 23)
-        DateTimePicker1.TabIndex = 0
+        dtpTanggal.Location = New Point(12, 54)
+        dtpTanggal.Name = "dtpTanggal"
+        dtpTanggal.Size = New Size(282, 23)
+        dtpTanggal.TabIndex = 0
         ' 
         ' txtKeterangan
         ' 
         txtKeterangan.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        txtKeterangan.Location = New Point(35, 74)
+        txtKeterangan.Location = New Point(12, 115)
         txtKeterangan.Multiline = True
         txtKeterangan.Name = "txtKeterangan"
-        txtKeterangan.Size = New Size(339, 73)
+        txtKeterangan.Size = New Size(282, 102)
         txtKeterangan.TabIndex = 1
         ' 
         ' ComboBox1
         ' 
         ComboBox1.AllowDrop = True
         ComboBox1.FormattingEnabled = True
-        ComboBox1.Location = New Point(35, 167)
+        ComboBox1.Location = New Point(330, 54)
         ComboBox1.Name = "ComboBox1"
-        ComboBox1.Size = New Size(222, 23)
+        ComboBox1.Size = New Size(282, 23)
         ComboBox1.TabIndex = 2
         ' 
         ' txtStok
         ' 
         txtStok.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        txtStok.Location = New Point(308, 25)
+        txtStok.Location = New Point(331, 110)
         txtStok.Multiline = True
         txtStok.Name = "txtStok"
-        txtStok.Size = New Size(100, 30)
+        txtStok.Size = New Size(121, 30)
         txtStok.TabIndex = 3
         ' 
         ' txtJumlah
         ' 
         txtJumlah.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        txtJumlah.Location = New Point(308, 160)
+        txtJumlah.Location = New Point(458, 110)
         txtJumlah.Multiline = True
         txtJumlah.Name = "txtJumlah"
-        txtJumlah.Size = New Size(100, 30)
+        txtJumlah.Size = New Size(153, 30)
         txtJumlah.TabIndex = 4
         ' 
         ' Label1
         ' 
         Label1.AutoSize = True
-        Label1.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label1.Location = New Point(57, 215)
+        Label1.Font = New Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label1.Location = New Point(382, 237)
         Label1.Name = "Label1"
-        Label1.Size = New Size(187, 21)
+        Label1.Size = New Size(229, 25)
         Label1.TabIndex = 5
         Label1.Text = "Total Barang yang dipakai"
         ' 
         ' btnTambah
         ' 
-        btnTambah.Font = New Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        btnTambah.Location = New Point(421, 68)
+        btnTambah.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        btnTambah.Location = New Point(331, 194)
         btnTambah.Name = "btnTambah"
-        btnTambah.Size = New Size(154, 36)
+        btnTambah.Size = New Size(280, 36)
         btnTambah.TabIndex = 6
         btnTambah.Text = "Tambah barang"
         btnTambah.UseVisualStyleBackColor = True
@@ -102,9 +107,9 @@ Partial Class FormPemakaianBarang
         ' btnHapus
         ' 
         btnHapus.Font = New Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        btnHapus.Location = New Point(421, 110)
+        btnHapus.Location = New Point(470, 152)
         btnHapus.Name = "btnHapus"
-        btnHapus.Size = New Size(154, 36)
+        btnHapus.Size = New Size(141, 36)
         btnHapus.TabIndex = 7
         btnHapus.Text = "Hapus barang"
         btnHapus.UseVisualStyleBackColor = True
@@ -112,9 +117,9 @@ Partial Class FormPemakaianBarang
         ' btnSimpan
         ' 
         btnSimpan.Font = New Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        btnSimpan.Location = New Point(261, 206)
+        btnSimpan.Location = New Point(12, 223)
         btnSimpan.Name = "btnSimpan"
-        btnSimpan.Size = New Size(154, 36)
+        btnSimpan.Size = New Size(282, 36)
         btnSimpan.TabIndex = 8
         btnSimpan.Text = "Simpan Barang"
         btnSimpan.UseVisualStyleBackColor = True
@@ -122,9 +127,9 @@ Partial Class FormPemakaianBarang
         ' btnReset
         ' 
         btnReset.Font = New Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        btnReset.Location = New Point(421, 194)
+        btnReset.Location = New Point(331, 152)
         btnReset.Name = "btnReset"
-        btnReset.Size = New Size(154, 36)
+        btnReset.Size = New Size(133, 36)
         btnReset.TabIndex = 9
         btnReset.Text = "Reset Form"
         btnReset.UseVisualStyleBackColor = True
@@ -132,16 +137,71 @@ Partial Class FormPemakaianBarang
         ' dgvDetail
         ' 
         dgvDetail.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        dgvDetail.Location = New Point(12, 268)
+        dgvDetail.Location = New Point(12, 271)
         dgvDetail.Name = "dgvDetail"
-        dgvDetail.Size = New Size(597, 170)
+        dgvDetail.Size = New Size(600, 170)
         dgvDetail.TabIndex = 10
+        ' 
+        ' lblTanggal
+        ' 
+        lblTanggal.AutoSize = True
+        lblTanggal.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        lblTanggal.Location = New Point(12, 30)
+        lblTanggal.Name = "lblTanggal"
+        lblTanggal.Size = New Size(142, 21)
+        lblTanggal.TabIndex = 11
+        lblTanggal.Text = "Tanggal Pemakaian"
+        ' 
+        ' lblKeterangan
+        ' 
+        lblKeterangan.AutoSize = True
+        lblKeterangan.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        lblKeterangan.Location = New Point(12, 86)
+        lblKeterangan.Name = "lblKeterangan"
+        lblKeterangan.Size = New Size(159, 21)
+        lblKeterangan.TabIndex = 12
+        lblKeterangan.Text = "Keperluan Pemakaian"
+        ' 
+        ' lblBarang
+        ' 
+        lblBarang.AutoSize = True
+        lblBarang.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        lblBarang.Location = New Point(330, 30)
+        lblBarang.Name = "lblBarang"
+        lblBarang.Size = New Size(110, 21)
+        lblBarang.TabIndex = 13
+        lblBarang.Text = "Pilihan Barang"
+        ' 
+        ' lblStock
+        ' 
+        lblStock.AutoSize = True
+        lblStock.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        lblStock.Location = New Point(331, 86)
+        lblStock.Name = "lblStock"
+        lblStock.Size = New Size(99, 21)
+        lblStock.TabIndex = 14
+        lblStock.Text = "Stok tersedia"
+        ' 
+        ' lblJumlah
+        ' 
+        lblJumlah.AutoSize = True
+        lblJumlah.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        lblJumlah.Location = New Point(460, 86)
+        lblJumlah.Name = "lblJumlah"
+        lblJumlah.Size = New Size(152, 21)
+        lblJumlah.TabIndex = 15
+        lblJumlah.Text = "Jumlah yang dipakai"
         ' 
         ' FormPemakaianBarang
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(621, 450)
+        ClientSize = New Size(627, 681)
+        Controls.Add(lblJumlah)
+        Controls.Add(lblStock)
+        Controls.Add(lblBarang)
+        Controls.Add(lblKeterangan)
+        Controls.Add(lblTanggal)
         Controls.Add(dgvDetail)
         Controls.Add(btnReset)
         Controls.Add(btnSimpan)
@@ -152,7 +212,7 @@ Partial Class FormPemakaianBarang
         Controls.Add(txtStok)
         Controls.Add(ComboBox1)
         Controls.Add(txtKeterangan)
-        Controls.Add(DateTimePicker1)
+        Controls.Add(dtpTanggal)
         Name = "FormPemakaianBarang"
         Text = "Form Pemakaian Barang"
         CType(dgvDetail, ComponentModel.ISupportInitialize).EndInit()
@@ -160,7 +220,7 @@ Partial Class FormPemakaianBarang
         PerformLayout()
     End Sub
 
-    Friend WithEvents DateTimePicker1 As DateTimePicker
+    Friend WithEvents dtpTanggal As DateTimePicker
     Friend WithEvents txtKeterangan As TextBox
     Friend WithEvents ComboBox1 As ComboBox
     Friend WithEvents txtStok As TextBox
@@ -171,4 +231,9 @@ Partial Class FormPemakaianBarang
     Friend WithEvents btnSimpan As Button
     Friend WithEvents btnReset As Button
     Friend WithEvents dgvDetail As DataGridView
+    Friend WithEvents lblTanggal As Label
+    Friend WithEvents lblKeterangan As Label
+    Friend WithEvents lblBarang As Label
+    Friend WithEvents lblStock As Label
+    Friend WithEvents lblJumlah As Label
 End Class
