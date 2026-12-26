@@ -28,13 +28,13 @@ Partial Class FormRiwayatPembelian
         btnDetail = New Button()
         dgvPembelian = New DataGridView()
         lblSearch = New Label()
-        lblPemakaianBarang = New Label()
+        Label1 = New Label()
         CType(dgvPembelian, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
         ' txtCari
         ' 
-        txtCari.Location = New Point(101, 64)
+        txtCari.Location = New Point(104, 52)
         txtCari.Multiline = True
         txtCari.Name = "txtCari"
         txtCari.Size = New Size(232, 33)
@@ -42,7 +42,7 @@ Partial Class FormRiwayatPembelian
         ' 
         ' btnCari
         ' 
-        btnCari.Location = New Point(441, 63)
+        btnCari.Location = New Point(342, 51)
         btnCari.Name = "btnCari"
         btnCari.Size = New Size(93, 34)
         btnCari.TabIndex = 1
@@ -51,7 +51,7 @@ Partial Class FormRiwayatPembelian
         ' 
         ' btnRefresh
         ' 
-        btnRefresh.Location = New Point(540, 64)
+        btnRefresh.Location = New Point(441, 51)
         btnRefresh.Name = "btnRefresh"
         btnRefresh.Size = New Size(93, 34)
         btnRefresh.TabIndex = 2
@@ -60,7 +60,7 @@ Partial Class FormRiwayatPembelian
         ' 
         ' btnDetail
         ' 
-        btnDetail.Location = New Point(540, 430)
+        btnDetail.Location = New Point(540, 50)
         btnDetail.Name = "btnDetail"
         btnDetail.Size = New Size(93, 34)
         btnDetail.TabIndex = 3
@@ -79,28 +79,28 @@ Partial Class FormRiwayatPembelian
         ' 
         lblSearch.AutoSize = True
         lblSearch.Font = New Font("Segoe UI Semibold", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        lblSearch.Location = New Point(29, 66)
+        lblSearch.Location = New Point(29, 53)
         lblSearch.Name = "lblSearch"
         lblSearch.Size = New Size(69, 25)
         lblSearch.TabIndex = 5
         lblSearch.Text = "Search"
         ' 
-        ' lblPemakaianBarang
+        ' Label1
         ' 
-        lblPemakaianBarang.AutoSize = True
-        lblPemakaianBarang.Font = New Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        lblPemakaianBarang.Location = New Point(29, 21)
-        lblPemakaianBarang.Name = "lblPemakaianBarang"
-        lblPemakaianBarang.Size = New Size(295, 25)
-        lblPemakaianBarang.TabIndex = 6
-        lblPemakaianBarang.Text = "RIWAYAT PEMAKAIAN BARANG"
+        Label1.AutoSize = True
+        Label1.Font = New Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label1.Location = New Point(29, 18)
+        Label1.Name = "Label1"
+        Label1.Size = New Size(187, 21)
+        Label1.TabIndex = 6
+        Label1.Text = "Form Riwayat Pembelian"
         ' 
         ' FormRiwayatPembelian
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(671, 501)
-        Controls.Add(lblPemakaianBarang)
+        ClientSize = New Size(671, 450)
+        Controls.Add(Label1)
         Controls.Add(lblSearch)
         Controls.Add(dgvPembelian)
         Controls.Add(btnDetail)
@@ -120,5 +120,6 @@ Partial Class FormRiwayatPembelian
     Friend WithEvents btnDetail As Button
     Friend WithEvents dgvPembelian As DataGridView
     Friend WithEvents lblSearch As Label
+    Friend WithEvents Label1 As Label
     Friend WithEvents lblPemakaianBarang As Label
 End Class

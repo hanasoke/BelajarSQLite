@@ -107,4 +107,15 @@
         form.ShowDialog()
 
     End Sub
+
+    Private Sub btnRiwayatPakaiBarang_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnRiwayatPakaiBarang.Click
+
+        Dim form As New FormRiwayatPemakaian()
+
+        form.ShowDialog()
+
+    End Sub
 End Class
