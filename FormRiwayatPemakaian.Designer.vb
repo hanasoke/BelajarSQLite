@@ -55,7 +55,7 @@ Partial Class FormRiwayatPemakaian
         dgvPemakaian.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
         dgvPemakaian.Location = New Point(12, 129)
         dgvPemakaian.Name = "dgvPemakaian"
-        dgvPemakaian.Size = New Size(510, 331)
+        dgvPemakaian.Size = New Size(539, 331)
         dgvPemakaian.TabIndex = 4
         ' 
         ' lblPemakaianBarang
@@ -81,7 +81,7 @@ Partial Class FormRiwayatPemakaian
         ' btnLihatDetail
         ' 
         btnLihatDetail.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        btnLihatDetail.Location = New Point(416, 468)
+        btnLihatDetail.Location = New Point(445, 468)
         btnLihatDetail.Name = "btnLihatDetail"
         btnLihatDetail.Size = New Size(106, 35)
         btnLihatDetail.TabIndex = 7
@@ -91,7 +91,7 @@ Partial Class FormRiwayatPemakaian
         ' Button1
         ' 
         Button1.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Button1.Location = New Point(444, 84)
+        Button1.Location = New Point(473, 84)
         Button1.Name = "Button1"
         Button1.Size = New Size(78, 35)
         Button1.TabIndex = 8
@@ -102,7 +102,7 @@ Partial Class FormRiwayatPemakaian
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(534, 515)
+        ClientSize = New Size(559, 515)
         Controls.Add(Button1)
         Controls.Add(btnLihatDetail)
         Controls.Add(Label1)

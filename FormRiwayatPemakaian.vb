@@ -68,12 +68,14 @@ Public Class FormRiwayatPemakaian
         With dgvPemakaian
 
             .ReadOnly = True
-
             .AllowUserToAddRows = False
-
             .AllowUserToDeleteRows = False
-
             .SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect
+
+            .MultiSelect = False
+
+            .AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill
 
             .RowHeadersVisible = False
@@ -105,6 +107,8 @@ Public Class FormRiwayatPemakaian
         sender As Object,
         e As EventArgs
     ) Handles MyBase.Load
+
+        TampilPemakaian()
 
     End Sub
 End Class
