@@ -24,12 +24,12 @@ Partial Class FormRiwayatPemakaian
     Private Sub InitializeComponent()
         txtCari = New TextBox()
         btnCari = New Button()
-        DataGridView1 = New DataGridView()
+        dgvPemakaian = New DataGridView()
         lblPemakaianBarang = New Label()
         Label1 = New Label()
         btnLihatDetail = New Button()
         Button1 = New Button()
-        CType(DataGridView1, ComponentModel.ISupportInitialize).BeginInit()
+        CType(dgvPemakaian, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
         ' txtCari
@@ -50,13 +50,13 @@ Partial Class FormRiwayatPemakaian
         btnCari.Text = "Cari"
         btnCari.UseVisualStyleBackColor = True
         ' 
-        ' DataGridView1
+        ' dgvPemakaian
         ' 
-        DataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        DataGridView1.Location = New Point(12, 129)
-        DataGridView1.Name = "DataGridView1"
-        DataGridView1.Size = New Size(510, 331)
-        DataGridView1.TabIndex = 4
+        dgvPemakaian.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        dgvPemakaian.Location = New Point(12, 129)
+        dgvPemakaian.Name = "dgvPemakaian"
+        dgvPemakaian.Size = New Size(510, 331)
+        dgvPemakaian.TabIndex = 4
         ' 
         ' lblPemakaianBarang
         ' 
@@ -107,12 +107,12 @@ Partial Class FormRiwayatPemakaian
         Controls.Add(btnLihatDetail)
         Controls.Add(Label1)
         Controls.Add(lblPemakaianBarang)
-        Controls.Add(DataGridView1)
+        Controls.Add(dgvPemakaian)
         Controls.Add(btnCari)
         Controls.Add(txtCari)
         Name = "FormRiwayatPemakaian"
         Text = "FormRiwayatPemakaian"
-        CType(DataGridView1, ComponentModel.ISupportInitialize).EndInit()
+        CType(dgvPemakaian, ComponentModel.ISupportInitialize).EndInit()
         ResumeLayout(False)
         PerformLayout()
     End Sub
@@ -121,7 +121,7 @@ Partial Class FormRiwayatPemakaian
     Friend WithEvents Label1 As Label
     Friend WithEvents btnCari As Button
     Friend WithEvents btnRefresh As Button
-    Friend WithEvents DataGridView1 As DataGridView
+    Friend WithEvents dgvPemakaian As DataGridView
     Friend WithEvents lblPemakaianBarang As Label
     Friend WithEvents btnLihatDetail As Button
     Friend WithEvents Button1 As Button
