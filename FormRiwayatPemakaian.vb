@@ -46,14 +46,65 @@ Public Class FormRiwayatPemakaian
 
             End Using
 
+            AturGrid()
+
         Catch ex As Exception
-
+            MessageBox.Show(
+                "Gagal menampilkan riwayat pemakaian: " &
+                ex.Message,
+                "Error",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error
+            )
         End Try
-
 
     End Sub
 
-    Private Sub FormRiwayatPemakaian_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+    ' =====================================
+    ' FORMAT DATAGRIDVIEW
+    ' =====================================
+    Private Sub AturGrid()
+
+        With dgvPemakaian
+
+            .ReadOnly = True
+
+            .AllowUserToAddRows = False
+
+            .AllowUserToDeleteRows = False
+
+            .SelectionMode =
+                DataGridViewAutoSizeColumnsMode.Fill
+
+            .RowHeadersVisible = False
+
+        End With
+
+        If dgvPemakaian.Columns.Count > 0 Then
+
+            dgvPemakaian.Columns("idPemakaian").HeaderText =
+                "Nomor Pemakaian"
+
+            dgvPemakaian.Columns("TanggalPemakaian").HeaderText =
+                "Tanggal Pemakaian"
+
+            dgvPemakaian.Columns("Keterangan").HeaderText =
+                "Keterangan"
+
+            dgvPemakaian.Columns("TotalItem").HeaderText =
+                "Total Barang"
+
+            dgvPemakaian.Columns("TotalItem").DefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleRight
+
+        End If
+
+    End Sub
+
+    Private Sub FormRiwayatPemakaian_Load(
+        sender As Object,
+        e As EventArgs
+    ) Handles MyBase.Load
 
     End Sub
 End Class
