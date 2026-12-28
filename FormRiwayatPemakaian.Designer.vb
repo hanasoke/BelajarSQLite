@@ -28,7 +28,7 @@ Partial Class FormRiwayatPemakaian
         lblPemakaianBarang = New Label()
         Label1 = New Label()
         btnLihatDetail = New Button()
-        Button1 = New Button()
+        Button2 = New Button()
         CType(dgvPemakaian, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
@@ -88,22 +88,22 @@ Partial Class FormRiwayatPemakaian
         btnLihatDetail.Text = "Lihat Detail"
         btnLihatDetail.UseVisualStyleBackColor = True
         ' 
-        ' Button1
+        ' Button2
         ' 
-        Button1.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Button1.Location = New Point(473, 84)
-        Button1.Name = "Button1"
-        Button1.Size = New Size(78, 35)
-        Button1.TabIndex = 8
-        Button1.Text = "Refresh"
-        Button1.UseVisualStyleBackColor = True
+        Button2.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Button2.Location = New Point(473, 84)
+        Button2.Name = "Button2"
+        Button2.Size = New Size(78, 35)
+        Button2.TabIndex = 9
+        Button2.Text = "Refresh"
+        Button2.UseVisualStyleBackColor = True
         ' 
         ' FormRiwayatPemakaian
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(559, 515)
-        Controls.Add(Button1)
+        Controls.Add(Button2)
         Controls.Add(btnLihatDetail)
         Controls.Add(Label1)
         Controls.Add(lblPemakaianBarang)
@@ -124,5 +124,5 @@ Partial Class FormRiwayatPemakaian
     Friend WithEvents dgvPemakaian As DataGridView
     Friend WithEvents lblPemakaianBarang As Label
     Friend WithEvents btnLihatDetail As Button
-    Friend WithEvents Button1 As Button
+    Friend WithEvents Button2 As Button
 End Class

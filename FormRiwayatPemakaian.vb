@@ -111,4 +111,68 @@ Public Class FormRiwayatPemakaian
         TampilPemakaian()
 
     End Sub
+
+    ' =====================================
+    ' PENCARIAN
+    ' =====================================
+    Private Sub txtCari_TextChanged(
+        sender As Object, e As EventArgs
+    ) Handles txtCari.TextChanged
+
+        TampilPemakaian()
+
+    End Sub
+
+    Private Sub btnCari_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnCari.Click
+
+        TampilPemakaian()
+
+    End Sub
+
+    ' =====================================
+    ' REFRESH
+    ' =====================================
+    Private Sub Button2_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles Button2.Click
+
+        txtCari.Clear()
+        TampilPemakaian()
+
+    End Sub
+
+    ' =====================================
+    ' MELIHAT DETAIL PEMAKAIAN
+    ' =====================================
+    Private Sub btnLihatDetail_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnLihatDetail.Click
+
+        If dgvPemakaian.CurrentRow Is Nothing Then
+
+            MessageBox.Show(
+                "Pilih transaksi pemakaian terlebih dahulu!"
+            )
+
+            Return
+
+        End If
+
+        Dim idPemakaian As Integer =
+            Convert.ToInt32(
+                dgvPemakaian.CurrentRow.Cells(
+                    "IdPemakaian"
+                ).Value
+            )
+
+        'Dim form As New FormDetailPemakaian(idPemakaian)
+
+        'Form.ShowDialog()
+
+    End Sub
 End Class
