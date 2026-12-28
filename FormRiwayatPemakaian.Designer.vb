@@ -29,6 +29,7 @@ Partial Class FormRiwayatPemakaian
         Label1 = New Label()
         btnLihatDetail = New Button()
         Button2 = New Button()
+        btnHapus = New Button()
         CType(dgvPemakaian, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
@@ -98,11 +99,22 @@ Partial Class FormRiwayatPemakaian
         Button2.Text = "Refresh"
         Button2.UseVisualStyleBackColor = True
         ' 
+        ' btnHapus
+        ' 
+        btnHapus.Font = New Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        btnHapus.Location = New Point(364, 84)
+        btnHapus.Name = "btnHapus"
+        btnHapus.Size = New Size(103, 36)
+        btnHapus.TabIndex = 10
+        btnHapus.Text = "Hapus"
+        btnHapus.UseVisualStyleBackColor = True
+        ' 
         ' FormRiwayatPemakaian
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(559, 515)
+        Controls.Add(btnHapus)
         Controls.Add(Button2)
         Controls.Add(btnLihatDetail)
         Controls.Add(Label1)
@@ -125,4 +137,5 @@ Partial Class FormRiwayatPemakaian
     Friend WithEvents lblPemakaianBarang As Label
     Friend WithEvents btnLihatDetail As Button
     Friend WithEvents Button2 As Button
+    Friend WithEvents btnHapus As Button
 End Class

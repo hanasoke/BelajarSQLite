@@ -175,4 +175,215 @@ Public Class FormRiwayatPemakaian
         form.ShowDialog()
 
     End Sub
+
+    ' =====================================
+    ' HAPUS RIWAYAT PEMAKAIAN
+    ' SEKALIGUS MENGEMBALIKAN STOK
+    ' =====================================
+    Private Sub btnHapus_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnHapus.Click
+
+        ' Periksa apakah transaksi dipilih
+        If dgvPemakaian.CurrentRow Is Nothing Then
+
+            MessageBox.Show(
+                "Pilih transaksi pemakaian yang ingin dihapus!",
+                "Peringatan",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning
+            )
+
+            Return
+
+        End If
+
+        Dim idPemakaian As Integer =
+            Convert.ToInt32(
+                dgvPemakaian.CurrentRow.Cells(
+                    "IdPemakaian"
+                ).Value
+            )
+
+        'Konfirmasi Penghapusan
+        Dim konfirmasi As DialogResult =
+            MessageBox.Show(
+                "Apakah Anda yakin ingin menghapus transaksi pemakaian nomor " &
+                idPemakaian & "?" &
+                Environment.NewLine &
+                Environment.NewLine &
+                "Stok barang akan dikembalikan sesuai jumlah pemakaian.",
+                "Konfirmasi Hapus",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            )
+
+        If konfirmasi <> DialogResult.Yes Then
+            Return
+        End If
+
+        Try
+
+            Using conn = GetConnection()
+
+                conn.Open()
+
+                Using transaction = conn.BeginTransaction()
+
+                    Try
+
+                        ' Ambil detail barang yang pernah dipakai
+                        Dim sqlDetail As String =
+                            "SELECT IdBarang, Jumlah " &
+                            "FROM DetailPemakaian " &
+                            "WHERE IdPemakaian = $id"
+
+                        Dim dt As New DataTable()
+
+                        Using cmd As New SqliteCommand(
+                            sqlDetail, conn, transaction
+                        )
+
+                            cmd.Parameters.AddWithValue(
+                                "$id", idPemakaian
+                            )
+
+                            Using reader = cmd.ExecuteReader()
+
+                                dt.Load(reader)
+
+                            End Using
+
+                        End Using
+
+                        ' Kembalikan stok setiap barang
+                        For Each row As DataRow In dt.Rows
+
+                            Dim idBarang As Integer =
+                                Convert.ToInt32(row("IdBarang"))
+
+                            Dim jumlah As Integer =
+                                Convert.ToInt32(row("Jumlah"))
+
+                            Dim sqlStok As String =
+                                "UPDATE Barang " &
+                                "SET Stok = Stok + $jumlah " &
+                                "WHERE IdBarang = $idBarang"
+
+                            Using cmdStok As New SqliteCommand(
+                                sqlStok, conn, transaction
+                            )
+
+                                cmdStok.Parameters.AddWithValue(
+                                    "$jumlah", jumlah
+                                )
+
+                                cmdStok.Parameters.AddWithValue(
+                                    "$idBarang", idBarang
+                                )
+
+                                Dim affected As Integer =
+                                    cmdStok.ExecuteNonQuery()
+
+                                If affected <> 1 Then
+
+                                    Throw New Exception(
+                                        "Barang dengan ID " &
+                                        idBarang &
+                                        " tidak ditemukan."
+                                    )
+
+                                End If
+
+                            End Using
+
+                        Next
+
+                        ' Hapus detail pemakaian terlebih dahulu
+                        Dim sqlHapusDetail As String =
+                            "DELETE FROM DetailPemakaian " &
+                            "WHERE IdPemakaian = $id"
+
+                        Using cmd As New SqliteCommand(
+                            sqlHapusDetail, conn, transaction
+                        )
+
+                            cmd.Parameters.AddWithValue(
+                                "$id", idPemakaian
+                            )
+
+                            cmd.ExecuteNonQuery()
+
+                        End Using
+
+                        ' Hapus header pemakaian
+                        Dim sqlHapusHeader As String =
+                            "DELETE FROM Pemakaian " &
+                            "WHERE IdPemakaian = $id"
+
+                        Using cmd As New SqliteCommand(
+                            sqlHapusHeader, conn, transaction
+                        )
+
+                            cmd.Parameters.AddWithValue(
+                                "$id", idPemakaian
+                            )
+
+                            Dim affected As Integer =
+                                cmd.ExecuteNonQuery()
+
+                            If affected <> 1 Then
+
+                                Throw New Exception(
+                                    "Transaksi pemakaian tidak ditemukan."
+                                )
+
+                            End If
+
+                        End Using
+
+                        ' Simpan seluruh perubahan
+                        transaction.Commit()
+
+                    Catch
+
+                        transaction.Rollback()
+
+                        Throw
+
+                    End Try
+
+                End Using
+
+            End Using
+
+            MessageBox.Show(
+                "Riwayat pemakaian berhasil dihapus!" &
+                Environment.NewLine &
+                "Stok barang telah dikembalikan.",
+                "Berhasil",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+            )
+
+            ' Refresh data
+            TampilPemakaian()
+
+        Catch ex As Exception
+
+            MessageBox.Show(
+                "Gagal menghapus riwayat pemakaian: " &
+                ex.Message,
+                "Error",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error
+            )
+
+        End Try
+
+
+
+
+    End Sub
 End Class
