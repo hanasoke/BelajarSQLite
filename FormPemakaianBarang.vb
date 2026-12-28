@@ -367,11 +367,11 @@ Public Class FormPemakaianBarang
                         )
 
                         cmd.Parameters.AddWithValue(
-                            "$keterangan", tanggal
+                            "$keterangan", keterangan
                         )
 
                         cmd.Parameters.AddWithValue(
-                            "$total", tanggal
+                            "$total", totalItem
                         )
 
                         cmd.ExecuteNonQuery()
