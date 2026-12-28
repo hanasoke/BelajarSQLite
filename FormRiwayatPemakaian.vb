@@ -170,9 +170,9 @@ Public Class FormRiwayatPemakaian
                 ).Value
             )
 
-        'Dim form As New FormDetailPemakaian(idPemakaian)
+        Dim form As New FormDetailPemakaian(idPemakaian)
 
-        'Form.ShowDialog()
+        form.ShowDialog()
 
     End Sub
 End Class
