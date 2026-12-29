@@ -228,4 +228,8 @@ Public Class FormDetailPembelian
     ) Handles btnTutup.Click
         Me.Close()
     End Sub
+
+    Private Sub dgvDetail_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvDetail.CellContentClick
+
+    End Sub
 End Class
