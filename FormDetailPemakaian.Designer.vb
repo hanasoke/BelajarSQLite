@@ -28,6 +28,7 @@ Partial Class FormDetailPemakaian
         lblKeterangan = New Label()
         lblTotalItem = New Label()
         dgvDetail = New DataGridView()
+        btnTutup = New Button()
         CType(dgvDetail, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
@@ -89,11 +90,21 @@ Partial Class FormDetailPemakaian
         dgvDetail.Size = New Size(521, 150)
         dgvDetail.TabIndex = 5
         ' 
+        ' btnTutup
+        ' 
+        btnTutup.Location = New Point(470, 415)
+        btnTutup.Name = "btnTutup"
+        btnTutup.Size = New Size(75, 23)
+        btnTutup.TabIndex = 6
+        btnTutup.Text = "Close"
+        btnTutup.UseVisualStyleBackColor = True
+        ' 
         ' FormDetailPemakaian
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(557, 450)
+        Controls.Add(btnTutup)
         Controls.Add(dgvDetail)
         Controls.Add(lblTotalItem)
         Controls.Add(lblKeterangan)
@@ -113,4 +124,5 @@ Partial Class FormDetailPemakaian
     Friend WithEvents lblKeterangan As Label
     Friend WithEvents lblTotalItem As Label
     Friend WithEvents dgvDetail As DataGridView
+    Friend WithEvents btnTutup As Button
 End Class

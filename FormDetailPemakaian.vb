@@ -31,6 +31,8 @@ Public Class FormDetailPemakaian
 
         TampilHeader()
 
+        TampilDetail()
+
 
     End Sub
 
@@ -155,12 +157,68 @@ Public Class FormDetailPemakaian
 
         Catch ex As Exception
 
+            MessageBox.Show(
+                "Gagal menampilkan detail barang: " &
+                ex.Message
+            )
+
         End Try
 
+    End Sub
+
+    ' =====================================
+    ' FORMAT DATAGRIDVIEW
+    ' =====================================
+    Private Sub AturGrid()
+
+        With dgvDetail
+
+            .ReadOnly = True
+
+            .AllowUserToAddRows = False
+
+            .AllowUserToDeleteRows = False
+
+            .SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect
+
+            .MultiSelect = False
+
+            .AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnMode.Fill
+
+            .RowHeadersVisible = False
+
+        End With
+
+        If dgvDetail.Columns.Count > 0 Then
+
+            dgvDetail.Columns("KodeBarang").HeaderText =
+                "Kode Barang"
+
+            dgvDetail.Columns("NamaBarang").HeaderText =
+                "Nama Barang"
+
+            dgvDetail.Columns("Jumlah").HeaderText =
+                "Jumlah Dipakai"
+
+            dgvDetail.Columns("Jumlah").DefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleRight
+
+        End If
 
     End Sub
 
     Private Sub dgvDetail_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvDetail.CellContentClick
+
+    End Sub
+
+    Private Sub btnTutup_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnTutup.Click
+
+        Me.Close()
 
     End Sub
 End Class
