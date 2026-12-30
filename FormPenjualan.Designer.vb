@@ -27,6 +27,13 @@ Partial Class FormPenjualan
         txtPelanggan = New TextBox()
         Label2 = New Label()
         Label3 = New Label()
+        Label4 = New Label()
+        c = New Button()
+        btnHapusDetail = New Button()
+        btnSimpan = New Button()
+        btnReser = New Button()
+        dgvDetail = New DataGridView()
+        CType(dgvDetail, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
         ' Label1
@@ -48,10 +55,10 @@ Partial Class FormPenjualan
         ' 
         ' txtPelanggan
         ' 
-        txtPelanggan.Location = New Point(415, 92)
+        txtPelanggan.Location = New Point(304, 92)
         txtPelanggan.Multiline = True
         txtPelanggan.Name = "txtPelanggan"
-        txtPelanggan.Size = New Size(89, 23)
+        txtPelanggan.Size = New Size(200, 23)
         txtPelanggan.TabIndex = 2
         ' 
         ' Label2
@@ -74,11 +81,71 @@ Partial Class FormPenjualan
         Label3.TabIndex = 4
         Label3.Text = "Nama Pelanggan"
         ' 
+        ' Label4
+        ' 
+        Label4.AutoSize = True
+        Label4.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label4.Location = New Point(12, 135)
+        Label4.Name = "Label4"
+        Label4.Size = New Size(156, 21)
+        Label4.TabIndex = 5
+        Label4.Text = "Barang yang Dijual"
+        ' 
+        ' c
+        ' 
+        c.Location = New Point(394, 186)
+        c.Name = "c"
+        c.Size = New Size(110, 32)
+        c.TabIndex = 6
+        c.Text = "Tambah Barang"
+        c.UseVisualStyleBackColor = True
+        ' 
+        ' btnHapusDetail
+        ' 
+        btnHapusDetail.Location = New Point(394, 135)
+        btnHapusDetail.Name = "btnHapusDetail"
+        btnHapusDetail.Size = New Size(110, 32)
+        btnHapusDetail.TabIndex = 7
+        btnHapusDetail.Text = "Hapus Barang"
+        btnHapusDetail.UseVisualStyleBackColor = True
+        ' 
+        ' btnSimpan
+        ' 
+        btnSimpan.Location = New Point(394, 247)
+        btnSimpan.Name = "btnSimpan"
+        btnSimpan.Size = New Size(110, 32)
+        btnSimpan.TabIndex = 8
+        btnSimpan.Text = "Simpan Penjualan"
+        btnSimpan.UseVisualStyleBackColor = True
+        ' 
+        ' btnReser
+        ' 
+        btnReser.Location = New Point(394, 303)
+        btnReser.Name = "btnReser"
+        btnReser.Size = New Size(110, 32)
+        btnReser.TabIndex = 9
+        btnReser.Text = "Reset"
+        btnReser.UseVisualStyleBackColor = True
+        ' 
+        ' dgvDetail
+        ' 
+        dgvDetail.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        dgvDetail.Location = New Point(12, 170)
+        dgvDetail.Name = "dgvDetail"
+        dgvDetail.Size = New Size(362, 268)
+        dgvDetail.TabIndex = 10
+        ' 
         ' FormPenjualan
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(520, 450)
+        Controls.Add(dgvDetail)
+        Controls.Add(btnReser)
+        Controls.Add(btnSimpan)
+        Controls.Add(btnHapusDetail)
+        Controls.Add(c)
+        Controls.Add(Label4)
         Controls.Add(Label3)
         Controls.Add(Label2)
         Controls.Add(txtPelanggan)
@@ -86,6 +153,7 @@ Partial Class FormPenjualan
         Controls.Add(Label1)
         Name = "FormPenjualan"
         Text = "FormPenjualan"
+        CType(dgvDetail, ComponentModel.ISupportInitialize).EndInit()
         ResumeLayout(False)
         PerformLayout()
     End Sub
@@ -95,4 +163,10 @@ Partial Class FormPenjualan
     Friend WithEvents txtPelanggan As TextBox
     Friend WithEvents Label2 As Label
     Friend WithEvents Label3 As Label
+    Friend WithEvents Label4 As Label
+    Friend WithEvents c As Button
+    Friend WithEvents btnHapusDetail As Button
+    Friend WithEvents btnSimpan As Button
+    Friend WithEvents btnReser As Button
+    Friend WithEvents dgvDetail As DataGridView
 End Class
