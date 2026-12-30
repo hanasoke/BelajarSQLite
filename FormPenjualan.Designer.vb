@@ -33,6 +33,14 @@ Partial Class FormPenjualan
         btnSimpan = New Button()
         btnReser = New Button()
         dgvDetail = New DataGridView()
+        txtJumlah = New TextBox()
+        txtStok = New TextBox()
+        Label5 = New Label()
+        Label6 = New Label()
+        Label7 = New Label()
+        TextBox1 = New TextBox()
+        Label8 = New Label()
+        Label9 = New Label()
         CType(dgvDetail, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
@@ -48,17 +56,17 @@ Partial Class FormPenjualan
         ' 
         ' dtpTanggal
         ' 
-        dtpTanggal.Location = New Point(304, 63)
+        dtpTanggal.Location = New Point(174, 63)
         dtpTanggal.Name = "dtpTanggal"
-        dtpTanggal.Size = New Size(200, 23)
+        dtpTanggal.Size = New Size(212, 23)
         dtpTanggal.TabIndex = 1
         ' 
         ' txtPelanggan
         ' 
-        txtPelanggan.Location = New Point(304, 92)
+        txtPelanggan.Location = New Point(174, 92)
         txtPelanggan.Multiline = True
         txtPelanggan.Name = "txtPelanggan"
-        txtPelanggan.Size = New Size(200, 23)
+        txtPelanggan.Size = New Size(212, 23)
         txtPelanggan.TabIndex = 2
         ' 
         ' Label2
@@ -84,45 +92,45 @@ Partial Class FormPenjualan
         ' Label4
         ' 
         Label4.AutoSize = True
-        Label4.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label4.Location = New Point(12, 135)
+        Label4.Font = New Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label4.Location = New Point(21, 244)
         Label4.Name = "Label4"
-        Label4.Size = New Size(156, 21)
+        Label4.Size = New Size(181, 25)
         Label4.TabIndex = 5
         Label4.Text = "Barang yang Dijual"
         ' 
         ' c
         ' 
-        c.Location = New Point(394, 186)
+        c.Location = New Point(21, 161)
         c.Name = "c"
-        c.Size = New Size(110, 32)
+        c.Size = New Size(365, 32)
         c.TabIndex = 6
         c.Text = "Tambah Barang"
         c.UseVisualStyleBackColor = True
         ' 
         ' btnHapusDetail
         ' 
-        btnHapusDetail.Location = New Point(394, 135)
+        btnHapusDetail.Location = New Point(286, 237)
         btnHapusDetail.Name = "btnHapusDetail"
-        btnHapusDetail.Size = New Size(110, 32)
+        btnHapusDetail.Size = New Size(98, 32)
         btnHapusDetail.TabIndex = 7
         btnHapusDetail.Text = "Hapus Barang"
         btnHapusDetail.UseVisualStyleBackColor = True
         ' 
         ' btnSimpan
         ' 
-        btnSimpan.Location = New Point(394, 247)
+        btnSimpan.Location = New Point(236, 199)
         btnSimpan.Name = "btnSimpan"
-        btnSimpan.Size = New Size(110, 32)
+        btnSimpan.Size = New Size(148, 32)
         btnSimpan.TabIndex = 8
         btnSimpan.Text = "Simpan Penjualan"
         btnSimpan.UseVisualStyleBackColor = True
         ' 
         ' btnReser
         ' 
-        btnReser.Location = New Point(394, 303)
+        btnReser.Location = New Point(21, 199)
         btnReser.Name = "btnReser"
-        btnReser.Size = New Size(110, 32)
+        btnReser.Size = New Size(209, 32)
         btnReser.TabIndex = 9
         btnReser.Text = "Reset"
         btnReser.UseVisualStyleBackColor = True
@@ -130,16 +138,101 @@ Partial Class FormPenjualan
         ' dgvDetail
         ' 
         dgvDetail.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        dgvDetail.Location = New Point(12, 170)
+        dgvDetail.Location = New Point(21, 280)
         dgvDetail.Name = "dgvDetail"
-        dgvDetail.Size = New Size(362, 268)
+        dgvDetail.Size = New Size(365, 203)
         dgvDetail.TabIndex = 10
+        ' 
+        ' txtJumlah
+        ' 
+        txtJumlah.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        txtJumlah.Location = New Point(84, 130)
+        txtJumlah.Multiline = True
+        txtJumlah.Name = "txtJumlah"
+        txtJumlah.Size = New Size(47, 25)
+        txtJumlah.TabIndex = 11
+        ' 
+        ' txtStok
+        ' 
+        txtStok.Font = New Font("Microsoft Sans Serif", 8.25F)
+        txtStok.Location = New Point(183, 130)
+        txtStok.Multiline = True
+        txtStok.Name = "txtStok"
+        txtStok.Size = New Size(47, 25)
+        txtStok.TabIndex = 12
+        ' 
+        ' Label5
+        ' 
+        Label5.AutoSize = True
+        Label5.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label5.Location = New Point(21, 131)
+        Label5.Name = "Label5"
+        Label5.Size = New Size(60, 21)
+        Label5.TabIndex = 13
+        Label5.Text = "Jumlah"
+        ' 
+        ' Label6
+        ' 
+        Label6.AutoSize = True
+        Label6.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label6.Location = New Point(140, 131)
+        Label6.Name = "Label6"
+        Label6.Size = New Size(40, 21)
+        Label6.TabIndex = 14
+        Label6.Text = "Stok"
+        ' 
+        ' Label7
+        ' 
+        Label7.AutoSize = True
+        Label7.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label7.Location = New Point(235, 133)
+        Label7.Name = "Label7"
+        Label7.Size = New Size(52, 21)
+        Label7.TabIndex = 15
+        Label7.Text = "Harga"
+        ' 
+        ' TextBox1
+        ' 
+        TextBox1.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        TextBox1.Location = New Point(286, 130)
+        TextBox1.Multiline = True
+        TextBox1.Name = "TextBox1"
+        TextBox1.Size = New Size(100, 25)
+        TextBox1.TabIndex = 16
+        ' 
+        ' Label8
+        ' 
+        Label8.AutoSize = True
+        Label8.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label8.Location = New Point(325, 501)
+        Label8.Name = "Label8"
+        Label8.Size = New Size(59, 21)
+        Label8.TabIndex = 17
+        Label8.Text = "lblTotal"
+        ' 
+        ' Label9
+        ' 
+        Label9.AutoSize = True
+        Label9.Font = New Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label9.Location = New Point(21, 501)
+        Label9.Name = "Label9"
+        Label9.Size = New Size(117, 21)
+        Label9.TabIndex = 18
+        Label9.Text = "Total Penjualan"
         ' 
         ' FormPenjualan
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(520, 450)
+        ClientSize = New Size(416, 558)
+        Controls.Add(Label9)
+        Controls.Add(Label8)
+        Controls.Add(TextBox1)
+        Controls.Add(Label7)
+        Controls.Add(Label6)
+        Controls.Add(Label5)
+        Controls.Add(txtStok)
+        Controls.Add(txtJumlah)
         Controls.Add(dgvDetail)
         Controls.Add(btnReser)
         Controls.Add(btnSimpan)
@@ -169,4 +262,12 @@ Partial Class FormPenjualan
     Friend WithEvents btnSimpan As Button
     Friend WithEvents btnReser As Button
     Friend WithEvents dgvDetail As DataGridView
+    Friend WithEvents txtJumlah As TextBox
+    Friend WithEvents txtStok As TextBox
+    Friend WithEvents Label5 As Label
+    Friend WithEvents Label6 As Label
+    Friend WithEvents Label7 As Label
+    Friend WithEvents TextBox1 As TextBox
+    Friend WithEvents Label8 As Label
+    Friend WithEvents Label9 As Label
 End Class

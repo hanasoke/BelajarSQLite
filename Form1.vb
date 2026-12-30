@@ -118,4 +118,15 @@
         form.ShowDialog()
 
     End Sub
+
+    Private Sub btnJualBarang_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnJualBarang.Click
+
+        Dim form As New FormPenjualan()
+
+        form.ShowDialog()
+
+    End Sub
 End Class
