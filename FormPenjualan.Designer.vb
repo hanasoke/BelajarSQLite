@@ -39,7 +39,7 @@ Partial Class FormPenjualan
         Label6 = New Label()
         Label7 = New Label()
         txtHarga = New TextBox()
-        Label8 = New Label()
+        lblTotal = New Label()
         Label9 = New Label()
         Label10 = New Label()
         cmbBarang = New ComboBox()
@@ -202,15 +202,15 @@ Partial Class FormPenjualan
         txtHarga.Size = New Size(100, 25)
         txtHarga.TabIndex = 16
         ' 
-        ' Label8
+        ' lblTotal
         ' 
-        Label8.AutoSize = True
-        Label8.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label8.Location = New Point(325, 532)
-        Label8.Name = "Label8"
-        Label8.Size = New Size(59, 21)
-        Label8.TabIndex = 17
-        Label8.Text = "lblTotal"
+        lblTotal.AutoSize = True
+        lblTotal.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        lblTotal.Location = New Point(325, 532)
+        lblTotal.Name = "lblTotal"
+        lblTotal.Size = New Size(59, 21)
+        lblTotal.TabIndex = 17
+        lblTotal.Text = "lblTotal"
         ' 
         ' Label9
         ' 
@@ -248,7 +248,7 @@ Partial Class FormPenjualan
         Controls.Add(cmbBarang)
         Controls.Add(Label10)
         Controls.Add(Label9)
-        Controls.Add(Label8)
+        Controls.Add(lblTotal)
         Controls.Add(txtHarga)
         Controls.Add(Label7)
         Controls.Add(Label6)
@@ -290,7 +290,7 @@ Partial Class FormPenjualan
     Friend WithEvents Label6 As Label
     Friend WithEvents Label7 As Label
     Friend WithEvents txtHarga As TextBox
-    Friend WithEvents Label8 As Label
+    Friend WithEvents lblTotal As Label
     Friend WithEvents Label9 As Label
     Friend WithEvents Label10 As Label
     Friend WithEvents cmbBarang As ComboBox

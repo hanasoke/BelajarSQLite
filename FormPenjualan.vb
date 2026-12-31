@@ -135,11 +135,30 @@ Public Class FormPenjualan
 
     End Sub
 
+    ' =====================================
+    ' FORM LOAD
+    ' =====================================
+    Private Sub FormPenjualan_Load(
+        sender As Object,
+        e As EventArgs
+    ) Handles MyBase.Load
 
-    Private Sub FormPenjualan_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        dtpTanggal.Format =
+            DateTimePickerFormat.Custom
+
+        dtpTanggal.CustomFormat = "dd-MM-yyyy"
+
+        BuatKeranjang()
+
+        LoadBarang()
+
+        HitungTotal()
 
     End Sub
 
+    ' =====================================
+    ' KETIKA BARANG DIPILIH
+    ' =====================================
     Private Sub cmbBarang_SelectedIndexChanged(
         sender As Object,
         e As EventArgs
@@ -158,5 +177,32 @@ Public Class FormPenjualan
 
         End If
 
+        txtStok.Text = barang("Stok").ToString()
+
+        Dim harga As Decimal =
+            Convert.ToDecimal(barang("HargaJual"))
+
+        txtHarga.Text =
+            harga.ToString("0", rupiahCulture)
+
     End Sub
+
+    ' =====================================
+    ' MENGHITUNG TOTAL
+    ' =====================================
+    Private Sub HitungTotal()
+
+        Dim total As Decimal = 0
+
+        For Each row As DataRow In dtDetail.Rows
+
+            total += Convert.ToDecimal(row("Subtotal"))
+
+        Next
+
+        lblTotal.Text =
+            "Total: " & total.ToString("C0", rupiahCulture)
+
+    End Sub
+
 End Class
