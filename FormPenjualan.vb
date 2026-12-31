@@ -81,13 +81,82 @@ Public Class FormPenjualan
     ' FORMAT DATAGRIDVIEW
     ' =====================================
     Private Sub AturGrid()
+
         With dgvDetail
+            .ReadOnly = True
+
+            .AllowUserToAddRows = False
+
+            .AllowUserToDeleteRows = False
+
+            .SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect
+
+            .MultiSelect = False
+
+            .AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnMode.Fill
+
+            .RowHeadersVisible = False
 
         End With
+
+        If dgvDetail.Columns.Count > 0 Then
+
+            dgvDetail.Columns("IdBarang").Visible = False
+
+            dgvDetail.Columns("KodeBarang").HeaderText =
+                "Kode Barang"
+
+            dgvDetail.Columns("NamaBarang").HeaderText =
+                "Nama Barang"
+
+            dgvDetail.Columns("Jumlah").HeaderText =
+                "Jumlah"
+
+            dgvDetail.Columns("Harga").HeaderText =
+                "Harga Jual"
+
+            dgvDetail.Columns("Subtotal").HeaderText =
+                "Subtotal"
+
+            For Each namaKolom As String In
+                    {"Harga", "Subtotal"}
+
+                dgvDetail.Columns(namaKolom).DefaultCellStyle.Format =
+                    "C0"
+
+                dgvDetail.Columns(namaKolom).DefaultCellStyle.FormatProvider =
+                    rupiahCulture
+
+            Next
+
+        End If
+
     End Sub
 
 
     Private Sub FormPenjualan_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+    End Sub
+
+    Private Sub cmbBarang_SelectedIndexChanged(
+        sender As Object,
+        e As EventArgs
+    ) Handles cmbBarang.SelectedIndexChanged
+
+        Dim barang As DataRowView =
+            TryCast(cmbBarang.SelectedItem, DataRowView)
+
+        If barang Is Nothing Then
+
+            txtStok.Clear()
+            txtHarga.Clear()
+
+
+            Return
+
+        End If
 
     End Sub
 End Class

@@ -38,7 +38,7 @@ Partial Class FormPenjualan
         Label5 = New Label()
         Label6 = New Label()
         Label7 = New Label()
-        TextBox1 = New TextBox()
+        txtHarga = New TextBox()
         Label8 = New Label()
         Label9 = New Label()
         Label10 = New Label()
@@ -193,14 +193,14 @@ Partial Class FormPenjualan
         Label7.TabIndex = 15
         Label7.Text = "Harga"
         ' 
-        ' TextBox1
+        ' txtHarga
         ' 
-        TextBox1.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        TextBox1.Location = New Point(286, 161)
-        TextBox1.Multiline = True
-        TextBox1.Name = "TextBox1"
-        TextBox1.Size = New Size(100, 25)
-        TextBox1.TabIndex = 16
+        txtHarga.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        txtHarga.Location = New Point(286, 161)
+        txtHarga.Multiline = True
+        txtHarga.Name = "txtHarga"
+        txtHarga.Size = New Size(100, 25)
+        txtHarga.TabIndex = 16
         ' 
         ' Label8
         ' 
@@ -249,7 +249,7 @@ Partial Class FormPenjualan
         Controls.Add(Label10)
         Controls.Add(Label9)
         Controls.Add(Label8)
-        Controls.Add(TextBox1)
+        Controls.Add(txtHarga)
         Controls.Add(Label7)
         Controls.Add(Label6)
         Controls.Add(Label5)
@@ -289,7 +289,7 @@ Partial Class FormPenjualan
     Friend WithEvents Label5 As Label
     Friend WithEvents Label6 As Label
     Friend WithEvents Label7 As Label
-    Friend WithEvents TextBox1 As TextBox
+    Friend WithEvents txtHarga As TextBox
     Friend WithEvents Label8 As Label
     Friend WithEvents Label9 As Label
     Friend WithEvents Label10 As Label
