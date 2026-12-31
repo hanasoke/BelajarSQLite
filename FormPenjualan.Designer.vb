@@ -41,6 +41,8 @@ Partial Class FormPenjualan
         TextBox1 = New TextBox()
         Label8 = New Label()
         Label9 = New Label()
+        Label10 = New Label()
+        cmbBarang = New ComboBox()
         CType(dgvDetail, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
@@ -93,7 +95,7 @@ Partial Class FormPenjualan
         ' 
         Label4.AutoSize = True
         Label4.Font = New Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label4.Location = New Point(21, 244)
+        Label4.Location = New Point(21, 275)
         Label4.Name = "Label4"
         Label4.Size = New Size(181, 25)
         Label4.TabIndex = 5
@@ -101,7 +103,7 @@ Partial Class FormPenjualan
         ' 
         ' c
         ' 
-        c.Location = New Point(21, 161)
+        c.Location = New Point(21, 192)
         c.Name = "c"
         c.Size = New Size(365, 32)
         c.TabIndex = 6
@@ -110,7 +112,7 @@ Partial Class FormPenjualan
         ' 
         ' btnHapusDetail
         ' 
-        btnHapusDetail.Location = New Point(286, 237)
+        btnHapusDetail.Location = New Point(286, 268)
         btnHapusDetail.Name = "btnHapusDetail"
         btnHapusDetail.Size = New Size(98, 32)
         btnHapusDetail.TabIndex = 7
@@ -119,7 +121,7 @@ Partial Class FormPenjualan
         ' 
         ' btnSimpan
         ' 
-        btnSimpan.Location = New Point(236, 199)
+        btnSimpan.Location = New Point(236, 230)
         btnSimpan.Name = "btnSimpan"
         btnSimpan.Size = New Size(148, 32)
         btnSimpan.TabIndex = 8
@@ -128,7 +130,7 @@ Partial Class FormPenjualan
         ' 
         ' btnReser
         ' 
-        btnReser.Location = New Point(21, 199)
+        btnReser.Location = New Point(21, 230)
         btnReser.Name = "btnReser"
         btnReser.Size = New Size(209, 32)
         btnReser.TabIndex = 9
@@ -138,7 +140,7 @@ Partial Class FormPenjualan
         ' dgvDetail
         ' 
         dgvDetail.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        dgvDetail.Location = New Point(21, 280)
+        dgvDetail.Location = New Point(21, 311)
         dgvDetail.Name = "dgvDetail"
         dgvDetail.Size = New Size(365, 203)
         dgvDetail.TabIndex = 10
@@ -146,7 +148,7 @@ Partial Class FormPenjualan
         ' txtJumlah
         ' 
         txtJumlah.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        txtJumlah.Location = New Point(84, 130)
+        txtJumlah.Location = New Point(84, 161)
         txtJumlah.Multiline = True
         txtJumlah.Name = "txtJumlah"
         txtJumlah.Size = New Size(47, 25)
@@ -155,7 +157,7 @@ Partial Class FormPenjualan
         ' txtStok
         ' 
         txtStok.Font = New Font("Microsoft Sans Serif", 8.25F)
-        txtStok.Location = New Point(183, 130)
+        txtStok.Location = New Point(183, 161)
         txtStok.Multiline = True
         txtStok.Name = "txtStok"
         txtStok.Size = New Size(47, 25)
@@ -165,7 +167,7 @@ Partial Class FormPenjualan
         ' 
         Label5.AutoSize = True
         Label5.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label5.Location = New Point(21, 131)
+        Label5.Location = New Point(21, 162)
         Label5.Name = "Label5"
         Label5.Size = New Size(60, 21)
         Label5.TabIndex = 13
@@ -175,7 +177,7 @@ Partial Class FormPenjualan
         ' 
         Label6.AutoSize = True
         Label6.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label6.Location = New Point(140, 131)
+        Label6.Location = New Point(140, 162)
         Label6.Name = "Label6"
         Label6.Size = New Size(40, 21)
         Label6.TabIndex = 14
@@ -185,7 +187,7 @@ Partial Class FormPenjualan
         ' 
         Label7.AutoSize = True
         Label7.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label7.Location = New Point(235, 133)
+        Label7.Location = New Point(235, 164)
         Label7.Name = "Label7"
         Label7.Size = New Size(52, 21)
         Label7.TabIndex = 15
@@ -194,7 +196,7 @@ Partial Class FormPenjualan
         ' TextBox1
         ' 
         TextBox1.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        TextBox1.Location = New Point(286, 130)
+        TextBox1.Location = New Point(286, 161)
         TextBox1.Multiline = True
         TextBox1.Name = "TextBox1"
         TextBox1.Size = New Size(100, 25)
@@ -204,7 +206,7 @@ Partial Class FormPenjualan
         ' 
         Label8.AutoSize = True
         Label8.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label8.Location = New Point(325, 501)
+        Label8.Location = New Point(325, 532)
         Label8.Name = "Label8"
         Label8.Size = New Size(59, 21)
         Label8.TabIndex = 17
@@ -214,17 +216,37 @@ Partial Class FormPenjualan
         ' 
         Label9.AutoSize = True
         Label9.Font = New Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label9.Location = New Point(21, 501)
+        Label9.Location = New Point(21, 532)
         Label9.Name = "Label9"
         Label9.Size = New Size(117, 21)
         Label9.TabIndex = 18
         Label9.Text = "Total Penjualan"
         ' 
+        ' Label10
+        ' 
+        Label10.AutoSize = True
+        Label10.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label10.Location = New Point(21, 125)
+        Label10.Name = "Label10"
+        Label10.Size = New Size(93, 21)
+        Label10.TabIndex = 19
+        Label10.Text = "Pilih Barang"
+        ' 
+        ' cmbBarang
+        ' 
+        cmbBarang.FormattingEnabled = True
+        cmbBarang.Location = New Point(174, 125)
+        cmbBarang.Name = "cmbBarang"
+        cmbBarang.Size = New Size(210, 23)
+        cmbBarang.TabIndex = 20
+        ' 
         ' FormPenjualan
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(416, 558)
+        ClientSize = New Size(416, 569)
+        Controls.Add(cmbBarang)
+        Controls.Add(Label10)
         Controls.Add(Label9)
         Controls.Add(Label8)
         Controls.Add(TextBox1)
@@ -270,4 +292,6 @@ Partial Class FormPenjualan
     Friend WithEvents TextBox1 As TextBox
     Friend WithEvents Label8 As Label
     Friend WithEvents Label9 As Label
+    Friend WithEvents Label10 As Label
+    Friend WithEvents cmbBarang As ComboBox
 End Class
