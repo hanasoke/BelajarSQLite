@@ -31,7 +31,7 @@ Partial Class FormPenjualan
         btnTambah = New Button()
         btnHapusDetail = New Button()
         btnSimpan = New Button()
-        btnReser = New Button()
+        btnReset = New Button()
         dgvDetail = New DataGridView()
         txtJumlah = New TextBox()
         txtStok = New TextBox()
@@ -128,14 +128,14 @@ Partial Class FormPenjualan
         btnSimpan.Text = "Simpan Penjualan"
         btnSimpan.UseVisualStyleBackColor = True
         ' 
-        ' btnReser
+        ' btnReset
         ' 
-        btnReser.Location = New Point(21, 230)
-        btnReser.Name = "btnReser"
-        btnReser.Size = New Size(209, 32)
-        btnReser.TabIndex = 9
-        btnReser.Text = "Reset"
-        btnReser.UseVisualStyleBackColor = True
+        btnReset.Location = New Point(21, 230)
+        btnReset.Name = "btnReset"
+        btnReset.Size = New Size(209, 32)
+        btnReset.TabIndex = 9
+        btnReset.Text = "Reset"
+        btnReset.UseVisualStyleBackColor = True
         ' 
         ' dgvDetail
         ' 
@@ -256,7 +256,7 @@ Partial Class FormPenjualan
         Controls.Add(txtStok)
         Controls.Add(txtJumlah)
         Controls.Add(dgvDetail)
-        Controls.Add(btnReser)
+        Controls.Add(btnReset)
         Controls.Add(btnSimpan)
         Controls.Add(btnHapusDetail)
         Controls.Add(btnTambah)
@@ -282,7 +282,7 @@ Partial Class FormPenjualan
     Friend WithEvents btnTambah As Button
     Friend WithEvents btnHapusDetail As Button
     Friend WithEvents btnSimpan As Button
-    Friend WithEvents btnReser As Button
+    Friend WithEvents btnReset As Button
     Friend WithEvents dgvDetail As DataGridView
     Friend WithEvents txtJumlah As TextBox
     Friend WithEvents txtStok As TextBox

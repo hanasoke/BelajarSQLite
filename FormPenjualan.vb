@@ -212,7 +212,7 @@ Public Class FormPenjualan
         e As EventArgs
     ) Handles btnTambah.Click
 
-        If cmbBarang.SelectedIndex Then
+        If cmbBarang.SelectedIndex < 0 Then
 
             MessageBox.Show("Pilih barang terlebih dahulu")
             Return
@@ -573,6 +573,18 @@ Public Class FormPenjualan
         LoadBarang()
 
         HitungTotal()
+
     End Sub
 
+    ' =====================================
+    ' TOMBOL RESET
+    ' =====================================
+    Private Sub btnReset_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnReset.Click
+
+        ResetForm()
+
+    End Sub
 End Class
