@@ -204,6 +204,9 @@ Public Class FormPenjualan
 
     End Sub
 
+    ' =====================================
+    ' MENAMBAHKAN BARANG
+    ' =====================================
     Private Sub btnTambah_Click(
         sender As Object,
         e As EventArgs
@@ -211,7 +214,7 @@ Public Class FormPenjualan
 
         If cmbBarang.SelectedIndex Then
 
-            MessageBox.Show("Pilih barang terlebih dahulu!")
+            MessageBox.Show("Pilih barang terlebih dahulu")
             Return
 
         End If
@@ -222,7 +225,7 @@ Public Class FormPenjualan
             OrElse jumlah <= 0 Then
 
             MessageBox.Show(
-                "Jumlah penjualan harus lebih dari 0!"
+                "Jumlah penjualan harus lebih dari 0"
             )
 
             Return
@@ -293,13 +296,23 @@ Public Class FormPenjualan
 
         End If
 
+        Dim subtotal As Decimal = jumlah * harga
 
+        dtDetail.Rows.Add(
+            idBarang,
+            kode,
+            nama,
+            jumlah,
+            harga,
+            subtotal
+        )
 
+        HitungTotal()
 
+        txtJumlah.Clear()
 
-
-
-
+        cmbBarang.SelectedIndex = -1
 
     End Sub
+
 End Class
