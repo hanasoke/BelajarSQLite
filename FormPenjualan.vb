@@ -11,7 +11,6 @@ Public Class FormPenjualan
     ' =====================================
     ' MEMBUAT KERANJANG PENJUALAN
     ' =====================================
-
     Private Sub BuatKeranjang()
 
         dtDetail = New DataTable()
@@ -205,4 +204,102 @@ Public Class FormPenjualan
 
     End Sub
 
+    Private Sub btnTambah_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnTambah.Click
+
+        If cmbBarang.SelectedIndex Then
+
+            MessageBox.Show("Pilih barang terlebih dahulu!")
+            Return
+
+        End If
+
+        Dim jumlah As Integer
+
+        If Not Integer.TryParse(txtJumlah.Text, jumlah) _
+            OrElse jumlah <= 0 Then
+
+            MessageBox.Show(
+                "Jumlah penjualan harus lebih dari 0!"
+            )
+
+            Return
+
+        End If
+
+        Dim barang As DataRowView =
+            TryCast(cmbBarang.SelectedItem, DataRowView)
+
+        Dim idBarang As Integer =
+            Convert.ToInt32(barang("IdBarang"))
+
+        Dim kode As String =
+            barang("kodeBarang").ToString()
+
+        Dim nama As String =
+            barang("namaBarang").ToString()
+
+        Dim stok As Integer =
+            Convert.ToInt32(barang("Stok"))
+
+        Dim harga As Decimal =
+            Convert.ToDecimal(barang("HargaJual"))
+
+        If stok <= 0 Then
+
+            MessageBox.Show(
+                "Stok barang sudah habis dan tidak bisa dijual!",
+                "Stok Habis",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning
+            )
+
+            Return
+
+        End If
+
+        ' Menghitung jumlah yang sudah ada di keranjang
+        Dim jumlahKeranjang As Integer = 0
+
+        For Each row As DataRow In dtDetail.Rows
+
+            If Convert.ToInt32(row("IdBarang")) = idBarang Then
+
+                jumlahKeranjang +=
+                    Convert.ToInt32(row("Jumlah"))
+
+            End If
+
+        Next
+
+        If jumlah + jumlahKeranjang > stok Then
+
+            MessageBox.Show(
+                "Jumlah penjualan melebihi stok!" &
+                Environment.NewLine &
+                "Stok tersedia: " & stok &
+                Environment.NewLine &
+                "Sudah di keranjang: " & jumlahKeranjang &
+                Environment.NewLine &
+                "Jumlah diminta: " & jumlah,
+                "Stok Tidak Mencukupi",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning
+            )
+
+            Return
+
+        End If
+
+
+
+
+
+
+
+
+
+    End Sub
 End Class

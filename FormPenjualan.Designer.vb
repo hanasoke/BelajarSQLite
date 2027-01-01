@@ -28,7 +28,7 @@ Partial Class FormPenjualan
         Label2 = New Label()
         Label3 = New Label()
         Label4 = New Label()
-        c = New Button()
+        btnTambah = New Button()
         btnHapusDetail = New Button()
         btnSimpan = New Button()
         btnReser = New Button()
@@ -101,14 +101,14 @@ Partial Class FormPenjualan
         Label4.TabIndex = 5
         Label4.Text = "Barang yang Dijual"
         ' 
-        ' c
+        ' btnTambah
         ' 
-        c.Location = New Point(21, 192)
-        c.Name = "c"
-        c.Size = New Size(365, 32)
-        c.TabIndex = 6
-        c.Text = "Tambah Barang"
-        c.UseVisualStyleBackColor = True
+        btnTambah.Location = New Point(21, 192)
+        btnTambah.Name = "btnTambah"
+        btnTambah.Size = New Size(365, 32)
+        btnTambah.TabIndex = 6
+        btnTambah.Text = "Tambah Barang"
+        btnTambah.UseVisualStyleBackColor = True
         ' 
         ' btnHapusDetail
         ' 
@@ -259,7 +259,7 @@ Partial Class FormPenjualan
         Controls.Add(btnReser)
         Controls.Add(btnSimpan)
         Controls.Add(btnHapusDetail)
-        Controls.Add(c)
+        Controls.Add(btnTambah)
         Controls.Add(Label4)
         Controls.Add(Label3)
         Controls.Add(Label2)
@@ -279,7 +279,7 @@ Partial Class FormPenjualan
     Friend WithEvents Label2 As Label
     Friend WithEvents Label3 As Label
     Friend WithEvents Label4 As Label
-    Friend WithEvents c As Button
+    Friend WithEvents btnTambah As Button
     Friend WithEvents btnHapusDetail As Button
     Friend WithEvents btnSimpan As Button
     Friend WithEvents btnReser As Button
