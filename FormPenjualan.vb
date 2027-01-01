@@ -315,6 +315,9 @@ Public Class FormPenjualan
 
     End Sub
 
+    ' =====================================
+    ' MENGHAPUS BARANG DARI KERANJANG
+    ' =====================================
     Private Sub btnHapusDetail_Click(
         sender As Object,
         e As EventArgs
@@ -339,4 +342,237 @@ Public Class FormPenjualan
         HitungTotal()
 
     End Sub
+
+    ' =====================================
+    ' MENYIMPAN PENJUALAN
+    ' =====================================
+    Private Sub btnSimpan_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnSimpan.Click
+
+        If dtDetail.Rows.Count = 0 Then
+
+            MessageBox.Show(
+                "Tambahkan minimal satu barang!"
+            )
+
+            Return
+
+        End If
+
+        Dim tanggal As String =
+            dtpTanggal.Value.ToString("yyyy-MM-dd")
+
+        Dim pelanggan As String =
+            txtPelanggan.Text.Trim()
+
+        Dim total As Decimal = 0
+
+        For Each row As DataRow In dtDetail.Rows
+
+            total += Convert.ToDecimal(row("Subtotal"))
+
+        Next
+
+        Using conn = GetConnection()
+
+            conn.Open()
+            Using transaction = conn.BeginTransaction()
+
+                Try
+
+                    ' SIMPAN HEADER PENJUALAN 
+
+                    Dim sqlHeader As String =
+                        "INSERT INTO Penjualan " &
+                        "(TanggalPenjualan, NamaPelanggan, Total) " &
+                        "VALUES ($tanggal, $pelanggan, $total);"
+
+                    Using cmd As New SqliteCommand(
+                        sqlHeader, conn, transaction
+                    )
+
+                        cmd.Parameters.AddWithValue(
+                            "$tanggal", tanggal
+                        )
+
+                        cmd.Parameters.AddWithValue(
+                            "$pelanggan",
+                            If(String.IsNullOrWhiteSpace(pelanggan),
+                                "Pelanggan Umum",
+                                pelanggan
+                            )
+                        )
+
+                        cmd.Parameters.AddWithValue(
+                            "$total", CDbl(total)
+                        )
+                        cmd.ExecuteNonQuery()
+
+                    End Using
+
+                    ' AMBIL ID PENJUALAN
+
+                    Dim idPenjualan As Integer
+
+                    Using cmdId As New SqliteCommand(
+                        "SELECT last_insert_rowid()",
+                        conn,
+                        transaction
+                    )
+
+                        idPenjualan =
+                            Convert.ToInt32(cmdId.ExecuteScalar())
+
+                    End Using
+
+                    ' SIMPAN DETAIL DAN KURANGI STOK 
+
+                    For Each row As DataRow In dtDetail.Rows
+
+                        Dim idBarang As Integer =
+                            Convert.ToInt32(row("IdBarang"))
+
+                        Dim jumlah As Integer =
+                            Convert.ToInt32(row("Jumlah"))
+
+                        Dim harga As Decimal =
+                            Convert.ToDecimal(row("Harga"))
+
+                        Dim subtotal As Decimal =
+                            Convert.ToDecimal(row("Subtotal"))
+
+                        ' KURANGI STOK DENGAN VALIDASI 
+
+                        Dim sqlStok As String =
+                            "UPDATE Barang " &
+                            "SET Stok = Stok - $jumlah " &
+                            "WHERE IdBarang = $idBarang " &
+                            "AND Stok >= $jumlah " &
+                            "AND Stok > 0"
+
+                        Using cmdStok As New SqliteCommand(
+                            sqlStok, conn, transaction
+                        )
+
+                            cmdStok.Parameters.AddWithValue(
+                                "$jumlah", jumlah
+                            )
+
+                            cmdStok.Parameters.AddWithValue(
+                                "$idBarang", idBarang
+                            )
+
+                            Dim affected As Integer =
+                                cmdStok.ExecuteNonQuery()
+
+                            If affected <> 1 Then
+
+                                Throw New Exception(
+                                    "Stok barang tidak mencukupi " &
+                                    "atau barang tidak ditemukan: " &
+                                    row("NamaBarang").ToString()
+                                )
+
+                            End If
+
+                        End Using
+
+                        ' SIMPAN DETAIL PENJUALAN 
+
+                        Dim sqlDetail As String =
+                            "INSERT INTO DetailPenjualan " &
+                            "(IdPenjualan, IdBarang, Jumlah, Harga, Subtotal) " &
+                            "VALUES ($idPenjualan, $idBarang, " &
+                            "$jumlah, $harga, $subtotal)"
+                        Using cmdDetail As New SqliteCommand(
+                            sqlDetail, conn, transaction
+                        )
+                            cmdDetail.Parameters.AddWithValue(
+                                "$idPenjualan", idPenjualan
+                            )
+
+                            cmdDetail.Parameters.AddWithValue(
+                                "$idBarang", idBarang
+                            )
+
+                            cmdDetail.Parameters.AddWithValue(
+                                "$jumlah", jumlah
+                            )
+
+                            cmdDetail.Parameters.AddWithValue(
+                                "$harga", CDbl(harga)
+                            )
+
+                            cmdDetail.Parameters.AddWithValue(
+                                "$subtotal", CDbl(subtotal)
+                            )
+
+                            cmdDetail.ExecuteNonQuery()
+
+                        End Using
+
+                    Next
+
+                    ' COMMIT TRANSAKSI 
+                    transaction.Commit()
+
+                    MessageBox.Show(
+                        "Penjualan berhasil disimpan!" &
+                        Environment.NewLine &
+                        "Nomor Penjualan: " & idPenjualan &
+                        Environment.NewLine &
+                        "Total: " &
+                        total.ToString("C0", rupiahCulture),
+                        "Berhasil",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+                    )
+
+                    ResetForm()
+
+                Catch ex As Exception
+
+                    Try
+                        transaction.Rollback()
+
+                    Catch
+                    End Try
+
+                    MessageBox.Show(
+                        "Penjualan gagal disimpan: " &
+                        ex.Message,
+                        "Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
+                    )
+
+                End Try
+
+            End Using
+
+        End Using
+
+    End Sub
+
+    ' =====================================
+    ' RESET FORM
+    ' =====================================
+    Private Sub ResetForm()
+
+        dtDetail.Clear()
+
+        txtPelanggan.Clear()
+        txtJumlah.Clear()
+        txtStok.Clear()
+        txtHarga.Clear()
+
+        dtpTanggal.Value = DateTime.Now
+
+        LoadBarang()
+
+        HitungTotal()
+    End Sub
+
 End Class
