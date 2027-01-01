@@ -315,4 +315,28 @@ Public Class FormPenjualan
 
     End Sub
 
+    Private Sub btnHapusDetail_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnHapusDetail.Click
+
+        If dgvDetail.CurrentRow Is Nothing Then
+
+            MessageBox.Show("Pilih baris yang ingin dihapus")
+            Return
+
+        End If
+
+        Dim index As Integer =
+            dgvDetail.CurrentRow.Index
+
+        If index >= 0 AndAlso index < dtDetail.Rows.Count Then
+
+            dtDetail.Rows.RemoveAt(index)
+
+        End If
+
+        HitungTotal()
+
+    End Sub
 End Class
