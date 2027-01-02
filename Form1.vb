@@ -129,4 +129,15 @@
         form.ShowDialog()
 
     End Sub
+
+    Private Sub btnRiwayatJualBarang_Click(
+        sender As Object,
+        e As EventArgs
+    ) Handles btnRiwayatJualBarang.Click
+
+        Using frm As New FormRiwayatPenjualan()
+            frm.ShowDialog()
+        End Using
+
+    End Sub
 End Class
